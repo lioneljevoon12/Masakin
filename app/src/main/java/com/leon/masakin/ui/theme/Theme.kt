@@ -20,13 +20,19 @@ private val LightColors = lightColorScheme(
     onSecondaryContainer = OnClayContainer40,
     tertiary = Mustard40,
     tertiaryContainer = MustardContainer40,
-    background = Cream40,
+    background = Surface40,
     onBackground = OnCream40,
-    surface = Cream40,
+    surface = Surface40,
     onSurface = OnCream40,
-    surfaceVariant = CreamVariant40,
+    surfaceVariant = SurfaceVariant40,
     onSurfaceVariant = OnCreamVariant40,
+    surfaceContainerLowest = SurfaceLowest40,
+    surfaceContainerLow = SurfaceLow40,
+    surfaceContainer = SurfaceContainer40,
+    surfaceContainerHigh = SurfaceHigh40,
+    surfaceContainerHighest = SurfaceHighest40,
     outline = Outline40,
+    outlineVariant = OutlineVariant40,
 )
 
 private val DarkColors = darkColorScheme(
@@ -39,25 +45,37 @@ private val DarkColors = darkColorScheme(
     onSecondaryContainer = OnClayContainer80,
     tertiary = Mustard80,
     tertiaryContainer = MustardContainer80,
-    background = Cocoa80,
+    background = Surface80,
     onBackground = OnCocoa80,
-    surface = Cocoa80,
+    surface = Surface80,
     onSurface = OnCocoa80,
-    surfaceVariant = CocoaVariant80,
+    surfaceVariant = SurfaceVariant80,
     onSurfaceVariant = OnCocoaVariant80,
+    surfaceContainerLowest = SurfaceLowest80,
+    surfaceContainerLow = SurfaceLow80,
+    surfaceContainer = SurfaceContainer80,
+    surfaceContainerHigh = SurfaceHigh80,
+    surfaceContainerHighest = SurfaceHighest80,
     outline = Outline80,
+    outlineVariant = OutlineVariant80,
 )
 
 @Composable
 fun MasakinTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
+    // Dimatikan agar identitas warna terakota konsisten; ubah ke true untuk mengikuti wallpaper (Android 12+).
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            if (darkTheme) {
+                dynamicDarkColorScheme(context)
+            } else {
+                // Mode terang selalu berlatar putih, warna aksen tetap mengikuti wallpaper.
+                dynamicLightColorScheme(context).copy(background = Surface40, surface = Surface40)
+            }
         }
         darkTheme -> DarkColors
         else -> LightColors

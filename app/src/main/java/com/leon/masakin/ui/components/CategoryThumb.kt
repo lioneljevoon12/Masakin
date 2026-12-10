@@ -34,6 +34,7 @@ private fun colorFor(category: String): Color = when (category) {
     "Nasi & Mie" -> MaterialTheme.colorScheme.primaryContainer
     "Lauk" -> MaterialTheme.colorScheme.secondaryContainer
     "Sayur & Sup" -> MaterialTheme.colorScheme.tertiaryContainer
+    "Camilan" -> MaterialTheme.colorScheme.tertiaryContainer
     else -> MaterialTheme.colorScheme.surfaceVariant
 }
 
