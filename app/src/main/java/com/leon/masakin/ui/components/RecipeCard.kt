@@ -65,7 +65,8 @@ fun RecipeCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                if (matchPercent != null) {
+                // 0% tidak ditampilkan agar daftar tidak ramai (sama seperti tab Kulkas).
+                if (matchPercent != null && matchPercent > 0) {
                     MatchBadge(matchPercent, modifier = Modifier.padding(top = 6.dp))
                 }
             }

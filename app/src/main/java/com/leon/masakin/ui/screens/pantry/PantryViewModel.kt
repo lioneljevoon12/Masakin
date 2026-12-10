@@ -69,14 +69,12 @@ class PantryViewModel(
         viewModelScope.launch { pantryRepository.addNew(name) }
     }
 
-    /** Tombol selesai pada keyboard: pilih saran pertama, atau buat bahan baru bila tidak ada saran. */
+    /**
+     * Tombol selesai pada keyboard: hanya memilih saran pertama. Bahan baru tidak dibuat dari sini
+     * supaya salah ketik tidak mengotori master bahan; pengguna harus mengetuk tawarannya.
+     */
     fun onSubmit() {
-        val state = uiState.value
-        val first = state.suggestions.firstOrNull()
-        when {
-            first != null -> onAdd(first)
-            state.canCreate -> onCreate()
-        }
+        uiState.value.suggestions.firstOrNull()?.let(::onAdd)
     }
 
     fun onRemove(ingredient: Ingredient) {

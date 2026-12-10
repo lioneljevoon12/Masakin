@@ -35,6 +35,8 @@ data class DetailUiState(
     val servings: Int = PortionScaler.MIN_SERVINGS,
     val useMetric: Boolean = false,
     val ingredientLines: List<IngredientLine> = emptyList(),
+    /** Penanda ada/kurang hanya berguna bila kulkas berisi. */
+    val showPantryStatus: Boolean = false,
 )
 
 class DetailViewModel(
@@ -63,6 +65,7 @@ class DetailViewModel(
                 recipe = recipe,
                 servings = servings,
                 useMetric = metric,
+                showPantryStatus = pantry.isNotEmpty(),
                 ingredientLines = recipe.ingredients.map { item ->
                     IngredientLine(
                         name = item.ingredient.name,

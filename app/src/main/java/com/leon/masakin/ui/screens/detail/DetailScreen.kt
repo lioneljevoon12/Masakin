@@ -143,7 +143,7 @@ private fun DetailContent(
         item { SectionTitle(stringResource(R.string.ingredients_title)) }
         itemsIndexed(state.ingredientLines) { index, line ->
             if (index > 0) HorizontalDivider()
-            IngredientRow(line)
+            IngredientRow(line, showStatus = state.showPantryStatus)
         }
         item { SectionTitle(stringResource(R.string.steps_title)) }
         items(recipe.steps) { step -> StepRow(step) }
@@ -222,7 +222,7 @@ private fun SectionTitle(text: String) {
 }
 
 @Composable
-private fun IngredientRow(line: IngredientLine) {
+private fun IngredientRow(line: IngredientLine, showStatus: Boolean) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -242,7 +242,8 @@ private fun IngredientRow(line: IngredientLine) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            StatusMarker(line.status)
+            // Bahan dasar selalu diberi penanda halus; ada/kurang hanya saat kulkas berisi.
+            if (showStatus || line.status == IngredientStatus.Staple) StatusMarker(line.status)
         }
     }
 }
