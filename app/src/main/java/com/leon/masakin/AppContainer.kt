@@ -3,6 +3,8 @@ package com.leon.masakin
 import android.content.Context
 import com.leon.masakin.data.local.MasakinDatabase
 import com.leon.masakin.data.repository.LocalRecipeRepository
+import com.leon.masakin.data.repository.LocalPantryRepository
+import com.leon.masakin.data.repository.PantryRepository
 import com.leon.masakin.data.repository.RecipeRepository
 import com.leon.masakin.data.seed.SeedLoader
 import kotlinx.coroutines.CoroutineScope
@@ -18,6 +20,7 @@ class AppContainer(context: Context) {
     private val database = MasakinDatabase.create(context)
 
     val recipeRepository: RecipeRepository = LocalRecipeRepository(database.recipeDao())
+    val pantryRepository: PantryRepository = LocalPantryRepository(database)
 
     private val _isReady = MutableStateFlow(false)
 

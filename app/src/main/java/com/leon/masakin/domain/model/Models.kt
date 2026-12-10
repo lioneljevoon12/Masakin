@@ -68,3 +68,20 @@ data class Recipe(
     val ingredients: List<RecipeIngredient>,
     val steps: List<Step>,
 )
+
+/** Hasil pencocokan satu resep dengan isi kulkas. Bahan staple tidak dihitung. */
+data class MatchResult(
+    val recipe: Recipe,
+    /** 0.0..1.0 */
+    val matchPercent: Double,
+    val matchedIngredients: List<Ingredient>,
+    val missingIngredients: List<Ingredient>,
+) {
+    val missingCount: Int get() = missingIngredients.size
+
+    /** Semua bahan non-staple sudah ada ("Siap masak"). */
+    val isReady: Boolean get() = missingIngredients.isEmpty()
+
+    /** Persentase bulat untuk ditampilkan. */
+    val percentLabel: Int get() = Math.round(matchPercent * 100).toInt()
+}

@@ -91,7 +91,9 @@ fun MasakinNavHost() {
             composable(Routes.RECIPES) {
                 RecipesScreen(onRecipeClick = { navController.navigate(Routes.detail(it)) })
             }
-            composable(Routes.PANTRY) { PantryScreen() }
+            composable(Routes.PANTRY) {
+                PantryScreen(onRecipeClick = { navController.navigate(Routes.detail(it)) })
+            }
             composable(Routes.SHOPPING) { ShoppingScreen() }
             composable(
                 route = Routes.DETAIL,

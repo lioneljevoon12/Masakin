@@ -20,6 +20,7 @@ import androidx.room.RoomDatabase
 abstract class MasakinDatabase : RoomDatabase() {
     abstract fun recipeDao(): RecipeDao
     abstract fun ingredientDao(): IngredientDao
+    abstract fun pantryDao(): PantryDao
 
     companion object {
         private const val NAME = "masakin.db"

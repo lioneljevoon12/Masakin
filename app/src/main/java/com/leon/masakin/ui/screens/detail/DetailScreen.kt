@@ -15,8 +15,11 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -213,7 +216,39 @@ private fun IngredientRow(line: IngredientLine) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            StatusMarker(line.status)
         }
+    }
+}
+
+/** Penanda ada di kulkas / kurang; bahan dasar diberi penanda halus. */
+@Composable
+private fun StatusMarker(status: IngredientStatus) {
+    val (icon, label, color) = when (status) {
+        IngredientStatus.InPantry -> Triple(
+            Icons.Filled.CheckCircle,
+            stringResource(R.string.ingredient_in_pantry),
+            MaterialTheme.colorScheme.tertiary,
+        )
+        IngredientStatus.Missing -> Triple(
+            Icons.Filled.ErrorOutline,
+            stringResource(R.string.ingredient_missing),
+            MaterialTheme.colorScheme.error,
+        )
+        IngredientStatus.Staple -> Triple(
+            Icons.Filled.Home,
+            stringResource(R.string.ingredient_staple),
+            MaterialTheme.colorScheme.outline,
+        )
+    }
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
+        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(14.dp))
+        Text(
+            label,
+            style = MaterialTheme.typography.labelSmall,
+            color = color,
+            modifier = Modifier.padding(start = 4.dp),
+        )
     }
 }
 

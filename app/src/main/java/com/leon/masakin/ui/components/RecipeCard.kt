@@ -33,6 +33,8 @@ fun RecipeCard(
     onClick: () -> Unit,
     onToggleFavorite: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Persentase cocok dengan isi kulkas; null bila kulkas kosong. */
+    matchPercent: Int? = null,
 ) {
     OutlinedCard(
         modifier = modifier.fillMaxWidth().clickable(onClick = onClick),
@@ -63,6 +65,9 @@ fun RecipeCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (matchPercent != null) {
+                    MatchBadge(matchPercent, modifier = Modifier.padding(top = 6.dp))
+                }
             }
             IconButton(onClick = onToggleFavorite) {
                 Icon(

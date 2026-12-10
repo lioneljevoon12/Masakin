@@ -5,9 +5,11 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.leon.masakin.AppContainer
+import com.leon.masakin.data.repository.PantryRepository
 import com.leon.masakin.data.repository.RecipeRepository
 import com.leon.masakin.domain.logic.IngredientDisplay
 import com.leon.masakin.domain.logic.PortionScaler
+import com.leon.masakin.domain.logic.RecipeMatcher
 import com.leon.masakin.domain.model.Recipe
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -17,12 +19,14 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+enum class IngredientStatus { InPantry, Missing, Staple }
+
 /** Satu baris bahan yang sudah siap tampil. */
 data class IngredientLine(
     val name: String,
     val quantity: String,
     val note: String,
-    val isStaple: Boolean,
+    val status: IngredientStatus,
 )
 
 data class DetailUiState(
@@ -36,6 +40,7 @@ data class DetailUiState(
 class DetailViewModel(
     private val recipeId: Long,
     private val repository: RecipeRepository,
+    pantryRepository: PantryRepository,
 ) : ViewModel() {
     /** null = belum diubah pengguna, pakai porsi asli resep. */
     private val chosenServings = MutableStateFlow<Int?>(null)
@@ -43,13 +48,16 @@ class DetailViewModel(
 
     val uiState: StateFlow<DetailUiState> = combine(
         repository.observeRecipe(recipeId),
+        pantryRepository.observePantry(),
         chosenServings,
         useMetric,
-    ) { recipe, chosen, metric ->
+    ) { recipe, pantry, chosen, metric ->
         if (recipe == null) {
             DetailUiState(isLoading = false)
         } else {
             val servings = PortionScaler.clampServings(chosen ?: recipe.servings)
+            val match = RecipeMatcher.match(recipe, pantry.map { it.id }.toSet())
+            val matchedIds = match.matchedIngredients.map { it.id }.toSet()
             DetailUiState(
                 isLoading = false,
                 recipe = recipe,
@@ -60,7 +68,11 @@ class DetailViewModel(
                         name = item.ingredient.name,
                         quantity = IngredientDisplay.quantityText(item, recipe.servings, servings, metric),
                         note = item.note,
-                        isStaple = item.ingredient.isStaple,
+                        status = when {
+                            item.ingredient.isStaple -> IngredientStatus.Staple
+                            item.ingredient.id in matchedIds -> IngredientStatus.InPantry
+                            else -> IngredientStatus.Missing
+                        },
                     )
                 },
             )
@@ -78,7 +90,7 @@ class DetailViewModel(
 
     companion object {
         fun factory(container: AppContainer, recipeId: Long) = viewModelFactory {
-            initializer { DetailViewModel(recipeId, container.recipeRepository) }
+            initializer { DetailViewModel(recipeId, container.recipeRepository, container.pantryRepository) }
         }
     }
 }

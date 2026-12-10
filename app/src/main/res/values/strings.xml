@@ -42,4 +42,24 @@
     <string name="unit_metric">Metrik</string>
     <string name="ingredients_title">Bahan</string>
     <string name="steps_title">Langkah</string>
+
+    <!-- Kulkas -->
+    <string name="pantry_title">Kulkas</string>
+    <string name="pantry_clear">Kosongkan</string>
+    <string name="pantry_input_hint">Tambah bahan, mis. telur</string>
+    <string name="pantry_add_new_format">Tambah ‘%1$s’ sebagai bahan baru</string>
+    <string name="pantry_remove_format">Hapus %1$s</string>
+    <string name="pantry_empty_title">Kulkasmu masih kosong</string>
+    <string name="pantry_empty_message">Tambahkan bahan yang kamu punya untuk melihat resep yang bisa dimasak.</string>
+    <string name="pantry_cookable_title">Bisa dimasak</string>
+    <string name="pantry_no_match">Belum ada resep yang cocok dengan bahanmu. Coba tambah bahan lain.</string>
+    <string name="emoji_fridge">🧊</string>
+
+    <!-- Pencocokan -->
+    <string name="match_percent_format">%1$d%% cocok</string>
+    <string name="match_missing_format">Kurang %1$d bahan: %2$s</string>
+    <string name="match_ready">Siap masak</string>
+    <string name="ingredient_in_pantry">Ada di kulkas</string>
+    <string name="ingredient_missing">Kurang</string>
+    <string name="ingredient_staple">Bahan dasar</string>
 </resources>

@@ -47,3 +47,22 @@ interface IngredientDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAll(ingredients: List<IngredientEntity>): List<Long>
 }
+
+@Dao
+interface PantryDao {
+    /** Bahan di kulkas, yang terbaru ditambahkan di depan. */
+    @Query(
+        "SELECT i.* FROM ingredients i INNER JOIN pantry_items p ON p.ingredientId = i.id " +
+            "ORDER BY p.addedAt DESC, i.name",
+    )
+    fun observeIngredients(): Flow<List<IngredientEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(item: PantryItemEntity)
+
+    @Query("DELETE FROM pantry_items WHERE ingredientId = :ingredientId")
+    suspend fun remove(ingredientId: Long)
+
+    @Query("DELETE FROM pantry_items")
+    suspend fun clear()
+}
