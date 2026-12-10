@@ -1,0 +1,1093 @@
+{
+  "ingredients": [
+    {"name": "bawang bombay", "category": "Sayuran", "isStaple": false},
+    {"name": "tomat", "category": "Sayuran", "isStaple": false},
+    {"name": "wortel", "category": "Sayuran", "isStaple": false},
+    {"name": "kol", "category": "Sayuran", "isStaple": false},
+    {"name": "kangkung", "category": "Sayuran", "isStaple": false},
+    {"name": "bayam", "category": "Sayuran", "isStaple": false},
+    {"name": "buncis", "category": "Sayuran", "isStaple": false},
+    {"name": "sawi hijau", "category": "Sayuran", "isStaple": false},
+    {"name": "timun", "category": "Sayuran", "isStaple": false},
+    {"name": "jagung manis", "category": "Sayuran", "isStaple": false},
+    {"name": "labu siam", "category": "Sayuran", "isStaple": false},
+    {"name": "terong", "category": "Sayuran", "isStaple": false},
+    {"name": "daun bawang", "category": "Sayuran", "isStaple": false},
+    {"name": "seledri", "category": "Sayuran", "isStaple": false},
+    {"name": "tauge", "category": "Sayuran", "isStaple": false},
+    {"name": "kemangi", "category": "Sayuran", "isStaple": false},
+    {"name": "pare", "category": "Sayuran", "isStaple": false},
+    {"name": "kacang panjang", "category": "Sayuran", "isStaple": false},
+    {"name": "jamur tiram", "category": "Sayuran", "isStaple": false},
+    {"name": "bawang putih", "category": "Bumbu", "isStaple": false},
+    {"name": "bawang merah", "category": "Bumbu", "isStaple": false},
+    {"name": "cabai merah", "category": "Bumbu", "isStaple": false},
+    {"name": "cabai rawit", "category": "Bumbu", "isStaple": false},
+    {"name": "jahe", "category": "Bumbu", "isStaple": false},
+    {"name": "kunyit", "category": "Bumbu", "isStaple": false},
+    {"name": "lengkuas", "category": "Bumbu", "isStaple": false},
+    {"name": "kencur", "category": "Bumbu", "isStaple": false},
+    {"name": "serai", "category": "Bumbu", "isStaple": false},
+    {"name": "daun salam", "category": "Bumbu", "isStaple": false},
+    {"name": "daun jeruk", "category": "Bumbu", "isStaple": false},
+    {"name": "daun pandan", "category": "Bumbu", "isStaple": false},
+    {"name": "kemiri", "category": "Bumbu", "isStaple": false},
+    {"name": "ketumbar bubuk", "category": "Bumbu", "isStaple": false},
+    {"name": "merica bubuk", "category": "Bumbu", "isStaple": false},
+    {"name": "asam jawa", "category": "Bumbu", "isStaple": false},
+    {"name": "terasi", "category": "Bumbu", "isStaple": false},
+    {"name": "kecap manis", "category": "Bumbu", "isStaple": false},
+    {"name": "saus tiram", "category": "Bumbu", "isStaple": false},
+    {"name": "saus tomat", "category": "Bumbu", "isStaple": false},
+    {"name": "kaldu bubuk", "category": "Bumbu", "isStaple": false},
+    {"name": "gula merah", "category": "Bumbu", "isStaple": false},
+    {"name": "garam", "category": "Bumbu", "isStaple": true},
+    {"name": "gula pasir", "category": "Bumbu", "isStaple": true},
+    {"name": "beras", "category": "Karbohidrat", "isStaple": false},
+    {"name": "nasi putih", "category": "Karbohidrat", "isStaple": false},
+    {"name": "mie telur", "category": "Karbohidrat", "isStaple": false},
+    {"name": "mie instan", "category": "Karbohidrat", "isStaple": false},
+    {"name": "bihun", "category": "Karbohidrat", "isStaple": false},
+    {"name": "kentang", "category": "Karbohidrat", "isStaple": false},
+    {"name": "singkong", "category": "Karbohidrat", "isStaple": false},
+    {"name": "tepung terigu", "category": "Karbohidrat", "isStaple": false},
+    {"name": "tepung maizena", "category": "Karbohidrat", "isStaple": false},
+    {"name": "tepung beras", "category": "Karbohidrat", "isStaple": false},
+    {"name": "roti tawar", "category": "Karbohidrat", "isStaple": false},
+    {"name": "ayam", "category": "Protein", "isStaple": false},
+    {"name": "daging sapi", "category": "Protein", "isStaple": false},
+    {"name": "ikan lele", "category": "Protein", "isStaple": false},
+    {"name": "ikan nila", "category": "Protein", "isStaple": false},
+    {"name": "ikan tongkol", "category": "Protein", "isStaple": false},
+    {"name": "udang", "category": "Protein", "isStaple": false},
+    {"name": "ikan teri", "category": "Protein", "isStaple": false},
+    {"name": "tempe", "category": "Protein", "isStaple": false},
+    {"name": "tahu", "category": "Protein", "isStaple": false},
+    {"name": "kacang tanah", "category": "Protein", "isStaple": false},
+    {"name": "kacang hijau", "category": "Protein", "isStaple": false},
+    {"name": "telur", "category": "Susu & Telur", "isStaple": false},
+    {"name": "susu cair", "category": "Susu & Telur", "isStaple": false},
+    {"name": "mentega", "category": "Susu & Telur", "isStaple": false},
+    {"name": "keju", "category": "Susu & Telur", "isStaple": false},
+    {"name": "air", "category": "Lainnya", "isStaple": true},
+    {"name": "minyak goreng", "category": "Lainnya", "isStaple": true},
+    {"name": "santan", "category": "Lainnya", "isStaple": false},
+    {"name": "madu", "category": "Lainnya", "isStaple": false},
+    {"name": "kelapa parut", "category": "Lainnya", "isStaple": false},
+    {"name": "pisang", "category": "Lainnya", "isStaple": false}
+  ],
+  "recipes": [
+    {
+      "name": "Nasi Goreng Sederhana",
+      "category": "Nasi & Mie",
+      "description": "Nasi goreng bumbu dasar, cocok untuk sarapan.",
+      "servings": 2,
+      "cookTimeMinutes": 15,
+      "ingredients": [
+        {"name": "nasi putih", "amount": 300, "unit": "g", "note": "sebaiknya dingin"},
+        {"name": "bawang putih", "amount": 3, "unit": "siung"},
+        {"name": "bawang merah", "amount": 3, "unit": "siung"},
+        {"name": "cabai merah", "amount": 2, "unit": "buah"},
+        {"name": "telur", "amount": 1, "unit": "butir"},
+        {"name": "kecap manis", "amount": 1, "unit": "sdm"},
+        {"name": "daun bawang", "amount": 1, "unit": "batang"},
+        {"name": "minyak goreng", "amount": 2, "unit": "sdm"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Haluskan bawang putih, bawang merah, dan cabai merah.", "timerSeconds": null},
+        {"text": "Panaskan minyak, tumis bumbu halus hingga harum.", "timerSeconds": 120},
+        {"text": "Geser bumbu ke pinggir wajan, buat orak-arik telur hingga matang.", "timerSeconds": 60},
+        {"text": "Masukkan nasi dan kecap manis, aduk rata di api besar.", "timerSeconds": 180},
+        {"text": "Koreksi rasa dengan garam, taburi irisan daun bawang, lalu sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Nasi Goreng Teri",
+      "category": "Nasi & Mie",
+      "description": "Nasi goreng gurih dengan ikan teri renyah dan cabai rawit.",
+      "servings": 2,
+      "cookTimeMinutes": 20,
+      "ingredients": [
+        {"name": "nasi putih", "amount": 300, "unit": "g", "note": "sebaiknya dingin"},
+        {"name": "ikan teri", "amount": 40, "unit": "g"},
+        {"name": "bawang putih", "amount": 3, "unit": "siung"},
+        {"name": "bawang merah", "amount": 3, "unit": "siung"},
+        {"name": "cabai rawit", "amount": 5, "unit": "buah"},
+        {"name": "kecap manis", "amount": 1, "unit": "sdm"},
+        {"name": "daun bawang", "amount": 1, "unit": "batang"},
+        {"name": "minyak goreng", "amount": 3, "unit": "sdm"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Cuci ikan teri, tiriskan, lalu goreng hingga garing.", "timerSeconds": 180},
+        {"text": "Haluskan bawang putih, bawang merah, dan cabai rawit.", "timerSeconds": null},
+        {"text": "Tumis bumbu halus dengan sedikit minyak hingga harum.", "timerSeconds": 120},
+        {"text": "Masukkan nasi, kecap manis, dan ikan teri, aduk rata.", "timerSeconds": 180},
+        {"text": "Tambahkan irisan daun bawang, koreksi rasa, lalu sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Nasi Goreng Udang",
+      "category": "Nasi & Mie",
+      "description": "Nasi goreng dengan udang segar dan saus tiram.",
+      "servings": 2,
+      "cookTimeMinutes": 20,
+      "ingredients": [
+        {"name": "nasi putih", "amount": 300, "unit": "g", "note": "sebaiknya dingin"},
+        {"name": "udang", "amount": 150, "unit": "g", "note": "kupas dan bersihkan"},
+        {"name": "bawang putih", "amount": 3, "unit": "siung"},
+        {"name": "bawang merah", "amount": 3, "unit": "siung"},
+        {"name": "cabai merah", "amount": 2, "unit": "buah"},
+        {"name": "telur", "amount": 1, "unit": "butir"},
+        {"name": "saus tiram", "amount": 1, "unit": "sdm"},
+        {"name": "kecap manis", "amount": 1, "unit": "sdm"},
+        {"name": "daun bawang", "amount": 1, "unit": "batang"},
+        {"name": "minyak goreng", "amount": 2, "unit": "sdm"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Haluskan bawang putih, bawang merah, dan cabai merah.", "timerSeconds": null},
+        {"text": "Tumis bumbu halus hingga harum.", "timerSeconds": 120},
+        {"text": "Masukkan udang, masak hingga berubah warna.", "timerSeconds": 180},
+        {"text": "Sisihkan udang ke pinggir, buat orak-arik telur di wajan yang sama.", "timerSeconds": 60},
+        {"text": "Masukkan nasi, saus tiram, dan kecap manis, aduk rata.", "timerSeconds": 180},
+        {"text": "Taburi daun bawang, koreksi rasa, lalu sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Mie Goreng Jawa",
+      "category": "Nasi & Mie",
+      "description": "Mie goreng manis gurih khas Jawa dengan sayuran dan telur.",
+      "servings": 2,
+      "cookTimeMinutes": 20,
+      "ingredients": [
+        {"name": "mie telur", "amount": 200, "unit": "g"},
+        {"name": "bawang putih", "amount": 3, "unit": "siung"},
+        {"name": "bawang merah", "amount": 3, "unit": "siung"},
+        {"name": "kol", "amount": 100, "unit": "g"},
+        {"name": "tomat", "amount": 1, "unit": "buah"},
+        {"name": "telur", "amount": 1, "unit": "butir"},
+        {"name": "kecap manis", "amount": 2, "unit": "sdm"},
+        {"name": "saus tiram", "amount": 1, "unit": "sdm"},
+        {"name": "daun bawang", "amount": 1, "unit": "batang"},
+        {"name": "minyak goreng", "amount": 2, "unit": "sdm"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Rebus mie telur hingga matang, tiriskan.", "timerSeconds": 180},
+        {"text": "Iris tipis bawang putih, bawang merah, kol, dan tomat.", "timerSeconds": null},
+        {"text": "Tumis bawang hingga harum, masukkan telur dan orak-arik.", "timerSeconds": 120},
+        {"text": "Masukkan kol dan tomat, masak hingga layu.", "timerSeconds": 120},
+        {"text": "Masukkan mie, kecap manis, dan saus tiram, aduk rata.", "timerSeconds": 180},
+        {"text": "Taburi irisan daun bawang, koreksi rasa, lalu sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Bihun Goreng",
+      "category": "Nasi & Mie",
+      "description": "Bihun goreng sayuran, ringan dan mengenyangkan.",
+      "servings": 3,
+      "cookTimeMinutes": 20,
+      "ingredients": [
+        {"name": "bihun", "amount": 150, "unit": "g"},
+        {"name": "wortel", "amount": 1, "unit": "buah"},
+        {"name": "kol", "amount": 100, "unit": "g"},
+        {"name": "bawang putih", "amount": 3, "unit": "siung"},
+        {"name": "bawang merah", "amount": 3, "unit": "siung"},
+        {"name": "telur", "amount": 1, "unit": "butir"},
+        {"name": "kecap manis", "amount": 2, "unit": "sdm"},
+        {"name": "daun bawang", "amount": 1, "unit": "batang"},
+        {"name": "merica bubuk", "amount": 0.5, "unit": "sdt"},
+        {"name": "minyak goreng", "amount": 2, "unit": "sdm"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Rendam bihun dalam air hangat hingga lunak, tiriskan.", "timerSeconds": 300},
+        {"text": "Iris wortel, kol, bawang putih, bawang merah, dan daun bawang.", "timerSeconds": null},
+        {"text": "Tumis bawang hingga harum, masukkan telur dan orak-arik.", "timerSeconds": 120},
+        {"text": "Masukkan wortel dan kol, masak hingga setengah matang.", "timerSeconds": 120},
+        {"text": "Masukkan bihun, kecap manis, merica, dan garam, aduk rata.", "timerSeconds": 180},
+        {"text": "Taburi daun bawang, angkat, lalu sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Nasi Uduk",
+      "category": "Nasi & Mie",
+      "description": "Nasi gurih santan beraroma serai dan daun salam.",
+      "servings": 4,
+      "cookTimeMinutes": 45,
+      "ingredients": [
+        {"name": "beras", "amount": 300, "unit": "g"},
+        {"name": "santan", "amount": 250, "unit": "ml"},
+        {"name": "air", "amount": 250, "unit": "ml"},
+        {"name": "serai", "amount": 1, "unit": "batang"},
+        {"name": "daun salam", "amount": 2, "unit": "lembar"},
+        {"name": "bawang putih", "amount": 2, "unit": "siung"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Cuci beras hingga bersih, tiriskan.", "timerSeconds": null},
+        {"text": "Campur beras, santan, air, garam, serai yang dimemarkan, daun salam, dan bawang putih.", "timerSeconds": null},
+        {"text": "Masak di rice cooker atau panci hingga air menyusut (aron).", "timerSeconds": 900},
+        {"text": "Kukus nasi hingga matang sempurna dan pulen.", "timerSeconds": 900},
+        {"text": "Aduk nasi dengan garpu, buang serai dan daun salam, lalu sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Nasi Kuning",
+      "category": "Nasi & Mie",
+      "description": "Nasi kuning harum dari kunyit dan santan, cocok untuk acara keluarga.",
+      "servings": 4,
+      "cookTimeMinutes": 50,
+      "ingredients": [
+        {"name": "beras", "amount": 300, "unit": "g"},
+        {"name": "santan", "amount": 300, "unit": "ml"},
+        {"name": "air", "amount": 200, "unit": "ml"},
+        {"name": "kunyit", "amount": 2, "unit": "ruas"},
+        {"name": "serai", "amount": 1, "unit": "batang"},
+        {"name": "daun salam", "amount": 2, "unit": "lembar"},
+        {"name": "daun pandan", "amount": 1, "unit": "lembar"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Cuci beras, tiriskan.", "timerSeconds": null},
+        {"text": "Haluskan kunyit dengan sedikit air, saring untuk diambil airnya.", "timerSeconds": null},
+        {"text": "Campur beras, santan, air kunyit, air, garam, serai, daun salam, dan daun pandan.", "timerSeconds": null},
+        {"text": "Masak hingga air menyusut dan nasi setengah matang.", "timerSeconds": 900},
+        {"text": "Kukus nasi hingga matang dan pulen.", "timerSeconds": 1200},
+        {"text": "Aduk nasi, lalu sajikan hangat.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Mie Rebus Telur",
+      "category": "Nasi & Mie",
+      "description": "Mie kuah hangat dengan telur dan sawi, nyaman di hari hujan.",
+      "servings": 2,
+      "cookTimeMinutes": 20,
+      "ingredients": [
+        {"name": "mie telur", "amount": 200, "unit": "g"},
+        {"name": "telur", "amount": 2, "unit": "butir"},
+        {"name": "sawi hijau", "amount": 100, "unit": "g"},
+        {"name": "bawang putih", "amount": 2, "unit": "siung"},
+        {"name": "bawang merah", "amount": 2, "unit": "siung"},
+        {"name": "tomat", "amount": 1, "unit": "buah"},
+        {"name": "kecap manis", "amount": 1, "unit": "sdm"},
+        {"name": "kaldu bubuk", "amount": 1, "unit": "sdt"},
+        {"name": "merica bubuk", "amount": 0.5, "unit": "sdt"},
+        {"name": "air", "amount": 800, "unit": "ml"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Iris bawang putih, bawang merah, dan tomat; potong sawi.", "timerSeconds": null},
+        {"text": "Tumis bawang hingga harum, masukkan tomat.", "timerSeconds": 120},
+        {"text": "Tuang air, tambahkan kaldu bubuk, merica, dan garam, rebus hingga mendidih.", "timerSeconds": 300},
+        {"text": "Masukkan mie telur dan telur utuh, masak hingga mie matang.", "timerSeconds": 240},
+        {"text": "Tambahkan sawi dan kecap manis, masak sebentar lalu sajikan.", "timerSeconds": 60}
+      ]
+    },
+    {
+      "name": "Bubur Ayam Sederhana",
+      "category": "Nasi & Mie",
+      "description": "Bubur nasi lembut dengan suwiran ayam dan daun bawang.",
+      "servings": 4,
+      "cookTimeMinutes": 60,
+      "ingredients": [
+        {"name": "beras", "amount": 150, "unit": "g"},
+        {"name": "air", "amount": 1500, "unit": "ml"},
+        {"name": "ayam", "amount": 200, "unit": "g"},
+        {"name": "bawang merah", "amount": 3, "unit": "siung"},
+        {"name": "bawang putih", "amount": 2, "unit": "siung"},
+        {"name": "daun bawang", "amount": 2, "unit": "batang"},
+        {"name": "merica bubuk", "amount": 0.5, "unit": "sdt"},
+        {"name": "kecap manis", "amount": 1, "unit": "sdm"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Cuci beras, masak dengan air hingga menjadi bubur, aduk sesekali.", "timerSeconds": 2400},
+        {"text": "Rebus ayam dengan bawang putih dan sedikit garam hingga empuk.", "timerSeconds": 900},
+        {"text": "Angkat ayam, suwir-suwir halus.", "timerSeconds": null},
+        {"text": "Tumis bawang merah iris hingga harum, campurkan dengan suwiran ayam.", "timerSeconds": 120},
+        {"text": "Sajikan bubur dengan suwiran ayam, daun bawang, merica, dan kecap manis.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Mie Goreng Telur Sayur",
+      "category": "Nasi & Mie",
+      "description": "Mie instan goreng yang diberi telur dan sayur, andalan anak kos.",
+      "servings": 1,
+      "cookTimeMinutes": 10,
+      "ingredients": [
+        {"name": "mie instan", "amount": 2, "unit": "bungkus"},
+        {"name": "telur", "amount": 1, "unit": "butir"},
+        {"name": "sawi hijau", "amount": 50, "unit": "g"},
+        {"name": "bawang putih", "amount": 2, "unit": "siung"},
+        {"name": "cabai rawit", "amount": 3, "unit": "buah"},
+        {"name": "kecap manis", "amount": 1, "unit": "sdm"},
+        {"name": "minyak goreng", "amount": 1, "unit": "sdm"}
+      ],
+      "steps": [
+        {"text": "Rebus mie instan setengah matang, tiriskan.", "timerSeconds": 150},
+        {"text": "Tumis bawang putih dan cabai rawit iris hingga harum.", "timerSeconds": 60},
+        {"text": "Masukkan telur dan orak-arik hingga matang.", "timerSeconds": 60},
+        {"text": "Masukkan sawi dan mie beserta bumbu mie instan dan kecap manis, aduk rata.", "timerSeconds": 120},
+        {"text": "Angkat dan sajikan selagi panas.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Ayam Goreng Kuning",
+      "category": "Lauk",
+      "description": "Ayam ungkep bumbu kunyit yang digoreng gurih.",
+      "servings": 4,
+      "cookTimeMinutes": 60,
+      "ingredients": [
+        {"name": "ayam", "amount": 500, "unit": "g"},
+        {"name": "bawang putih", "amount": 4, "unit": "siung"},
+        {"name": "bawang merah", "amount": 4, "unit": "siung"},
+        {"name": "kunyit", "amount": 2, "unit": "ruas"},
+        {"name": "jahe", "amount": 1, "unit": "ruas"},
+        {"name": "ketumbar bubuk", "amount": 1, "unit": "sdt"},
+        {"name": "air", "amount": 300, "unit": "ml"},
+        {"name": "minyak goreng", "amount": 400, "unit": "ml", "scalable": false},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Haluskan bawang putih, bawang merah, kunyit, jahe, dan ketumbar.", "timerSeconds": null},
+        {"text": "Lumuri ayam dengan bumbu halus dan garam, diamkan sebentar.", "timerSeconds": 600},
+        {"text": "Ungkep ayam bersama bumbu dan air hingga empuk dan air menyusut.", "timerSeconds": 1500},
+        {"text": "Panaskan minyak banyak, goreng ayam hingga kuning kecokelatan.", "timerSeconds": 600},
+        {"text": "Tiriskan, lalu sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Ayam Kecap",
+      "category": "Lauk",
+      "description": "Ayam masak kecap manis gurih dengan bawang bombay.",
+      "servings": 4,
+      "cookTimeMinutes": 40,
+      "ingredients": [
+        {"name": "ayam", "amount": 400, "unit": "g"},
+        {"name": "bawang putih", "amount": 3, "unit": "siung"},
+        {"name": "bawang merah", "amount": 4, "unit": "siung"},
+        {"name": "bawang bombay", "amount": 1, "unit": "buah"},
+        {"name": "jahe", "amount": 1, "unit": "ruas"},
+        {"name": "cabai merah", "amount": 2, "unit": "buah"},
+        {"name": "kecap manis", "amount": 4, "unit": "sdm"},
+        {"name": "merica bubuk", "amount": 0.5, "unit": "sdt"},
+        {"name": "air", "amount": 150, "unit": "ml"},
+        {"name": "minyak goreng", "amount": 2, "unit": "sdm"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Potong ayam, iris bawang bombay, haluskan bawang putih, bawang merah, dan jahe.", "timerSeconds": null},
+        {"text": "Tumis bumbu halus dan bawang bombay hingga harum.", "timerSeconds": 180},
+        {"text": "Masukkan ayam, aduk hingga berubah warna.", "timerSeconds": 240},
+        {"text": "Tambahkan kecap manis, air, cabai merah iris, merica, dan garam.", "timerSeconds": null},
+        {"text": "Masak dengan api kecil hingga ayam empuk dan kuah mengental.", "timerSeconds": 1200},
+        {"text": "Angkat dan sajikan dengan nasi hangat.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Semur Daging Sapi",
+      "category": "Lauk",
+      "description": "Daging sapi dan kentang dimasak manis gurih dalam kuah kecap.",
+      "servings": 5,
+      "cookTimeMinutes": 90,
+      "ingredients": [
+        {"name": "daging sapi", "amount": 500, "unit": "g"},
+        {"name": "kentang", "amount": 2, "unit": "buah"},
+        {"name": "bawang merah", "amount": 5, "unit": "siung"},
+        {"name": "bawang putih", "amount": 3, "unit": "siung"},
+        {"name": "kecap manis", "amount": 5, "unit": "sdm"},
+        {"name": "merica bubuk", "amount": 1, "unit": "sdt"},
+        {"name": "daun salam", "amount": 2, "unit": "lembar"},
+        {"name": "air", "amount": 600, "unit": "ml"},
+        {"name": "minyak goreng", "amount": 2, "unit": "sdm"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Potong daging dan kentang, haluskan bawang merah dan bawang putih.", "timerSeconds": null},
+        {"text": "Tumis bumbu halus dan daun salam hingga harum.", "timerSeconds": 180},
+        {"text": "Masukkan daging, aduk hingga berubah warna.", "timerSeconds": 240},
+        {"text": "Tuang air, kecap manis, merica, dan garam. Rebus hingga daging mulai empuk.", "timerSeconds": 2400},
+        {"text": "Masukkan kentang, masak hingga kentang empuk dan kuah menyusut.", "timerSeconds": 900},
+        {"text": "Koreksi rasa lalu sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Tempe Orek",
+      "category": "Lauk",
+      "description": "Tempe goreng dimasak manis pedas dengan irisan cabai.",
+      "servings": 4,
+      "cookTimeMinutes": 25,
+      "ingredients": [
+        {"name": "tempe", "amount": 300, "unit": "g"},
+        {"name": "bawang merah", "amount": 3, "unit": "siung"},
+        {"name": "bawang putih", "amount": 2, "unit": "siung"},
+        {"name": "cabai merah", "amount": 3, "unit": "buah"},
+        {"name": "kecap manis", "amount": 3, "unit": "sdm"},
+        {"name": "daun salam", "amount": 1, "unit": "lembar"},
+        {"name": "minyak goreng", "amount": 200, "unit": "ml", "scalable": false},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Potong tempe korek api, iris bawang merah, bawang putih, dan cabai merah.", "timerSeconds": null},
+        {"text": "Goreng tempe hingga kering kecokelatan, tiriskan.", "timerSeconds": 300},
+        {"text": "Tumis bawang dan cabai bersama daun salam hingga harum.", "timerSeconds": 120},
+        {"text": "Masukkan tempe goreng, kecap manis, dan garam, aduk rata.", "timerSeconds": 120},
+        {"text": "Angkat dan sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Telur Balado",
+      "category": "Lauk",
+      "description": "Telur rebus goreng yang disiram sambal balado.",
+      "servings": 3,
+      "cookTimeMinutes": 30,
+      "ingredients": [
+        {"name": "telur", "amount": 4, "unit": "butir"},
+        {"name": "cabai merah", "amount": 5, "unit": "buah"},
+        {"name": "cabai rawit", "amount": 5, "unit": "buah"},
+        {"name": "bawang merah", "amount": 4, "unit": "siung"},
+        {"name": "bawang putih", "amount": 2, "unit": "siung"},
+        {"name": "tomat", "amount": 1, "unit": "buah"},
+        {"name": "minyak goreng", "amount": 200, "unit": "ml", "scalable": false},
+        {"name": "gula pasir", "amount": 1, "unit": "sdt"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Rebus telur hingga matang, kupas.", "timerSeconds": 600},
+        {"text": "Goreng telur sebentar hingga kulitnya agak kecokelatan.", "timerSeconds": 180},
+        {"text": "Haluskan cabai merah, cabai rawit, bawang merah, bawang putih, dan tomat.", "timerSeconds": null},
+        {"text": "Tumis sambal hingga matang dan harum, tambahkan gula dan garam.", "timerSeconds": 300},
+        {"text": "Masukkan telur, aduk hingga bumbu menyerap, lalu sajikan.", "timerSeconds": 60}
+      ]
+    },
+    {
+      "name": "Lele Goreng Kunyit",
+      "category": "Lauk",
+      "description": "Lele goreng renyah berbumbu kunyit dan bawang putih.",
+      "servings": 3,
+      "cookTimeMinutes": 35,
+      "ingredients": [
+        {"name": "ikan lele", "amount": 500, "unit": "g"},
+        {"name": "kunyit", "amount": 1, "unit": "ruas"},
+        {"name": "bawang putih", "amount": 4, "unit": "siung"},
+        {"name": "ketumbar bubuk", "amount": 1, "unit": "sdt"},
+        {"name": "tepung maizena", "amount": 1, "unit": "sdm"},
+        {"name": "minyak goreng", "amount": 400, "unit": "ml", "scalable": false},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Bersihkan lele, lumuri dengan sedikit garam dan air jeruk jika ada.", "timerSeconds": null},
+        {"text": "Haluskan kunyit, bawang putih, ketumbar, dan garam, lalu lumuri ke lele.", "timerSeconds": null},
+        {"text": "Diamkan agar bumbu meresap.", "timerSeconds": 900},
+        {"text": "Taburi lele dengan sedikit tepung maizena.", "timerSeconds": null},
+        {"text": "Goreng dalam minyak panas hingga garing keemasan.", "timerSeconds": 600},
+        {"text": "Tiriskan dan sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Ikan Nila Asam Manis",
+      "category": "Lauk",
+      "description": "Ikan nila goreng disiram saus asam manis dengan sayuran.",
+      "servings": 4,
+      "cookTimeMinutes": 40,
+      "ingredients": [
+        {"name": "ikan nila", "amount": 500, "unit": "g"},
+        {"name": "bawang putih", "amount": 3, "unit": "siung"},
+        {"name": "bawang bombay", "amount": 1, "unit": "buah"},
+        {"name": "cabai merah", "amount": 2, "unit": "buah"},
+        {"name": "tomat", "amount": 1, "unit": "buah"},
+        {"name": "saus tomat", "amount": 3, "unit": "sdm"},
+        {"name": "tepung maizena", "amount": 1, "unit": "sdm"},
+        {"name": "gula pasir", "amount": 1, "unit": "sdm"},
+        {"name": "minyak goreng", "amount": 400, "unit": "ml", "scalable": false},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Lumuri ikan nila dengan garam, diamkan sebentar.", "timerSeconds": 600},
+        {"text": "Goreng ikan hingga garing, tiriskan.", "timerSeconds": 600},
+        {"text": "Tumis bawang putih, bawang bombay, cabai merah, dan tomat iris.", "timerSeconds": 180},
+        {"text": "Tambahkan saus tomat, gula, garam, dan sedikit air larutan maizena hingga mengental.", "timerSeconds": 180},
+        {"text": "Siram saus ke atas ikan, lalu sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Perkedel Kentang",
+      "category": "Lauk",
+      "description": "Perkedel kentang lembut dengan taburan seledri dan daun bawang.",
+      "servings": 4,
+      "cookTimeMinutes": 45,
+      "ingredients": [
+        {"name": "kentang", "amount": 500, "unit": "g"},
+        {"name": "bawang merah", "amount": 2, "unit": "siung"},
+        {"name": "daun bawang", "amount": 1, "unit": "batang"},
+        {"name": "seledri", "amount": 1, "unit": "batang"},
+        {"name": "telur", "amount": 1, "unit": "butir"},
+        {"name": "merica bubuk", "amount": 0.5, "unit": "sdt"},
+        {"name": "minyak goreng", "amount": 300, "unit": "ml", "scalable": false},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Kupas dan potong kentang, rebus hingga empuk.", "timerSeconds": 1200},
+        {"text": "Tiriskan, haluskan kentang selagi hangat.", "timerSeconds": null},
+        {"text": "Campurkan bawang merah goreng, daun bawang, seledri, merica, dan garam.", "timerSeconds": null},
+        {"text": "Bentuk bulat pipih, celupkan ke kocokan telur.", "timerSeconds": null},
+        {"text": "Goreng hingga kuning keemasan.", "timerSeconds": 300},
+        {"text": "Tiriskan dan sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Udang Saus Mentega",
+      "category": "Lauk",
+      "description": "Udang goreng dengan saus mentega bawang putih yang harum.",
+      "servings": 3,
+      "cookTimeMinutes": 20,
+      "ingredients": [
+        {"name": "udang", "amount": 300, "unit": "g"},
+        {"name": "mentega", "amount": 2, "unit": "sdm"},
+        {"name": "bawang putih", "amount": 4, "unit": "siung"},
+        {"name": "saus tiram", "amount": 1, "unit": "sdm"},
+        {"name": "cabai rawit", "amount": 3, "unit": "buah"},
+        {"name": "kecap manis", "amount": 1, "unit": "sdm"},
+        {"name": "merica bubuk", "amount": 0.5, "unit": "sdt"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Bersihkan udang, buang kulit dan kotorannya.", "timerSeconds": null},
+        {"text": "Lelehkan mentega, tumis bawang putih cincang hingga harum.", "timerSeconds": 90},
+        {"text": "Masukkan udang dan cabai rawit, masak hingga berubah warna.", "timerSeconds": 180},
+        {"text": "Tambahkan saus tiram, kecap manis, merica, dan garam.", "timerSeconds": 120},
+        {"text": "Aduk rata, angkat, lalu sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Rendang Daging Sapi",
+      "category": "Lauk",
+      "description": "Rendang khas Minang, daging dimasak santan dan rempah hingga kering.",
+      "servings": 6,
+      "cookTimeMinutes": 210,
+      "ingredients": [
+        {"name": "daging sapi", "amount": 500, "unit": "g"},
+        {"name": "santan", "amount": 500, "unit": "ml"},
+        {"name": "bawang merah", "amount": 6, "unit": "siung"},
+        {"name": "bawang putih", "amount": 4, "unit": "siung"},
+        {"name": "cabai merah", "amount": 6, "unit": "buah"},
+        {"name": "lengkuas", "amount": 2, "unit": "ruas"},
+        {"name": "kunyit", "amount": 1, "unit": "ruas"},
+        {"name": "serai", "amount": 2, "unit": "batang"},
+        {"name": "daun jeruk", "amount": 3, "unit": "lembar"},
+        {"name": "daun salam", "amount": 2, "unit": "lembar"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Potong daging, haluskan bawang merah, bawang putih, cabai merah, kunyit, dan lengkuas.", "timerSeconds": null},
+        {"text": "Tumis bumbu halus bersama serai, daun jeruk, dan daun salam hingga harum.", "timerSeconds": 300},
+        {"text": "Masukkan daging, aduk hingga berubah warna.", "timerSeconds": 300},
+        {"text": "Tuang santan dan garam, masak dengan api kecil sambil sesekali diaduk.", "timerSeconds": 3600},
+        {"text": "Lanjutkan memasak hingga kuah menyusut dan bumbu menghitam.", "timerSeconds": 3600},
+        {"text": "Angkat dan sajikan dengan nasi hangat.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Sayur Asem",
+      "category": "Sayur & Sup",
+      "description": "Sayur segar berkuah asam manis khas Betawi.",
+      "servings": 4,
+      "cookTimeMinutes": 35,
+      "ingredients": [
+        {"name": "labu siam", "amount": 1, "unit": "buah"},
+        {"name": "jagung manis", "amount": 1, "unit": "buah"},
+        {"name": "kacang panjang", "amount": 100, "unit": "g"},
+        {"name": "asam jawa", "amount": 1, "unit": "sdm"},
+        {"name": "bawang merah", "amount": 4, "unit": "siung"},
+        {"name": "bawang putih", "amount": 2, "unit": "siung"},
+        {"name": "cabai merah", "amount": 2, "unit": "buah"},
+        {"name": "terasi", "amount": 0.5, "unit": "sdt"},
+        {"name": "gula pasir", "amount": 1, "unit": "sdm"},
+        {"name": "air", "amount": 1000, "unit": "ml"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Potong labu siam, jagung, dan kacang panjang.", "timerSeconds": null},
+        {"text": "Rebus air bersama bawang merah, bawang putih, cabai merah, dan terasi hingga mendidih.", "timerSeconds": 300},
+        {"text": "Masukkan jagung dan labu siam, masak hingga setengah empuk.", "timerSeconds": 420},
+        {"text": "Masukkan kacang panjang, asam jawa, gula, dan garam.", "timerSeconds": 300},
+        {"text": "Koreksi rasa, lalu sajikan hangat.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Sup Ayam",
+      "category": "Sayur & Sup",
+      "description": "Sup ayam bening dengan wortel, kentang, dan kol.",
+      "servings": 4,
+      "cookTimeMinutes": 40,
+      "ingredients": [
+        {"name": "ayam", "amount": 300, "unit": "g"},
+        {"name": "wortel", "amount": 2, "unit": "buah"},
+        {"name": "kentang", "amount": 2, "unit": "buah"},
+        {"name": "kol", "amount": 100, "unit": "g"},
+        {"name": "seledri", "amount": 1, "unit": "batang"},
+        {"name": "bawang putih", "amount": 3, "unit": "siung"},
+        {"name": "bawang merah", "amount": 3, "unit": "siung"},
+        {"name": "merica bubuk", "amount": 0.5, "unit": "sdt"},
+        {"name": "air", "amount": 1200, "unit": "ml"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Rebus ayam dengan air hingga mendidih, buang busanya.", "timerSeconds": 900},
+        {"text": "Tumis bawang putih dan bawang merah iris, masukkan ke dalam kaldu.", "timerSeconds": 120},
+        {"text": "Masukkan wortel dan kentang, masak hingga empuk.", "timerSeconds": 900},
+        {"text": "Masukkan kol, seledri, merica, dan garam.", "timerSeconds": 180},
+        {"text": "Koreksi rasa, lalu sajikan hangat.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Soto Ayam",
+      "category": "Sayur & Sup",
+      "description": "Soto ayam kuah kuning dengan tauge dan telur rebus.",
+      "servings": 4,
+      "cookTimeMinutes": 60,
+      "ingredients": [
+        {"name": "ayam", "amount": 400, "unit": "g"},
+        {"name": "tauge", "amount": 100, "unit": "g"},
+        {"name": "kunyit", "amount": 2, "unit": "ruas"},
+        {"name": "serai", "amount": 1, "unit": "batang"},
+        {"name": "daun salam", "amount": 2, "unit": "lembar"},
+        {"name": "bawang putih", "amount": 4, "unit": "siung"},
+        {"name": "bawang merah", "amount": 5, "unit": "siung"},
+        {"name": "kemiri", "amount": 3, "unit": "butir"},
+        {"name": "telur", "amount": 2, "unit": "butir"},
+        {"name": "air", "amount": 1500, "unit": "ml"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Rebus ayam dengan air hingga empuk, angkat dan suwir. Sisihkan kaldunya.", "timerSeconds": 1500},
+        {"text": "Rebus telur hingga matang, kupas.", "timerSeconds": 600},
+        {"text": "Haluskan bawang putih, bawang merah, kunyit, dan kemiri.", "timerSeconds": null},
+        {"text": "Tumis bumbu halus bersama serai dan daun salam hingga harum.", "timerSeconds": 240},
+        {"text": "Masukkan tumisan ke dalam kaldu, tambahkan garam, didihkan.", "timerSeconds": 600},
+        {"text": "Sajikan suwiran ayam, tauge seduh, dan telur dengan kuah panas.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Tumis Kangkung",
+      "category": "Sayur & Sup",
+      "description": "Tumis kangkung pedas gurih ala warung.",
+      "servings": 2,
+      "cookTimeMinutes": 15,
+      "ingredients": [
+        {"name": "kangkung", "amount": 2, "unit": "ikat"},
+        {"name": "bawang putih", "amount": 3, "unit": "siung"},
+        {"name": "bawang merah", "amount": 2, "unit": "siung"},
+        {"name": "cabai merah", "amount": 2, "unit": "buah"},
+        {"name": "saus tiram", "amount": 1, "unit": "sdm"},
+        {"name": "minyak goreng", "amount": 2, "unit": "sdm"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Petik kangkung, cuci bersih, tiriskan.", "timerSeconds": null},
+        {"text": "Iris bawang putih, bawang merah, dan cabai merah.", "timerSeconds": null},
+        {"text": "Tumis bawang dan cabai hingga harum.", "timerSeconds": 90},
+        {"text": "Masukkan kangkung, saus tiram, dan garam, aduk di api besar.", "timerSeconds": 120},
+        {"text": "Angkat sebelum kangkung terlalu layu, lalu sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Capcay Sederhana",
+      "category": "Sayur & Sup",
+      "description": "Tumis aneka sayur kuah kental dengan saus tiram.",
+      "servings": 3,
+      "cookTimeMinutes": 25,
+      "ingredients": [
+        {"name": "wortel", "amount": 1, "unit": "buah"},
+        {"name": "kol", "amount": 150, "unit": "g"},
+        {"name": "sawi hijau", "amount": 100, "unit": "g"},
+        {"name": "jamur tiram", "amount": 100, "unit": "g"},
+        {"name": "bawang putih", "amount": 3, "unit": "siung"},
+        {"name": "bawang merah", "amount": 2, "unit": "siung"},
+        {"name": "saus tiram", "amount": 2, "unit": "sdm"},
+        {"name": "tepung maizena", "amount": 1, "unit": "sdt"},
+        {"name": "merica bubuk", "amount": 0.5, "unit": "sdt"},
+        {"name": "air", "amount": 200, "unit": "ml"},
+        {"name": "minyak goreng", "amount": 2, "unit": "sdm"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Potong semua sayuran dan jamur.", "timerSeconds": null},
+        {"text": "Tumis bawang putih dan bawang merah iris hingga harum.", "timerSeconds": 90},
+        {"text": "Masukkan wortel dan jamur, masak hingga setengah matang.", "timerSeconds": 180},
+        {"text": "Masukkan kol, sawi, air, saus tiram, merica, dan garam.", "timerSeconds": 180},
+        {"text": "Tuang larutan maizena, aduk hingga kuah mengental.", "timerSeconds": 60},
+        {"text": "Angkat dan sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Sayur Bayam Bening",
+      "category": "Sayur & Sup",
+      "description": "Sayur bening bayam dan jagung yang segar dan ringan.",
+      "servings": 3,
+      "cookTimeMinutes": 20,
+      "ingredients": [
+        {"name": "bayam", "amount": 2, "unit": "ikat"},
+        {"name": "jagung manis", "amount": 1, "unit": "buah"},
+        {"name": "bawang putih", "amount": 2, "unit": "siung"},
+        {"name": "bawang merah", "amount": 3, "unit": "siung"},
+        {"name": "gula pasir", "amount": 1, "unit": "sdt"},
+        {"name": "air", "amount": 800, "unit": "ml"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Petik bayam dan cuci bersih, serut jagung dari bonggolnya.", "timerSeconds": null},
+        {"text": "Rebus air bersama bawang putih dan bawang merah iris hingga mendidih.", "timerSeconds": 240},
+        {"text": "Masukkan jagung, masak hingga empuk.", "timerSeconds": 420},
+        {"text": "Masukkan bayam, gula, dan garam, masak sebentar.", "timerSeconds": 90},
+        {"text": "Angkat dan sajikan hangat.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Sayur Lodeh",
+      "category": "Sayur & Sup",
+      "description": "Sayur santan berbumbu lembut dengan labu siam dan terong.",
+      "servings": 4,
+      "cookTimeMinutes": 40,
+      "ingredients": [
+        {"name": "labu siam", "amount": 1, "unit": "buah"},
+        {"name": "terong", "amount": 1, "unit": "buah"},
+        {"name": "kacang panjang", "amount": 100, "unit": "g"},
+        {"name": "santan", "amount": 400, "unit": "ml"},
+        {"name": "bawang merah", "amount": 5, "unit": "siung"},
+        {"name": "bawang putih", "amount": 3, "unit": "siung"},
+        {"name": "cabai merah", "amount": 2, "unit": "buah"},
+        {"name": "kemiri", "amount": 2, "unit": "butir"},
+        {"name": "daun salam", "amount": 1, "unit": "lembar"},
+        {"name": "gula pasir", "amount": 1, "unit": "sdt"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Potong labu siam, terong, dan kacang panjang.", "timerSeconds": null},
+        {"text": "Haluskan bawang merah, bawang putih, cabai merah, dan kemiri.", "timerSeconds": null},
+        {"text": "Tumis bumbu halus bersama daun salam hingga harum.", "timerSeconds": 180},
+        {"text": "Tuang santan, didihkan sambil diaduk perlahan.", "timerSeconds": 300},
+        {"text": "Masukkan labu siam dan kacang panjang, masak hingga setengah empuk.", "timerSeconds": 420},
+        {"text": "Masukkan terong, gula, dan garam, masak hingga empuk lalu sajikan.", "timerSeconds": 300}
+      ]
+    },
+    {
+      "name": "Tumis Buncis Tempe",
+      "category": "Sayur & Sup",
+      "description": "Oseng buncis dan tempe dengan bumbu bawang dan kecap.",
+      "servings": 3,
+      "cookTimeMinutes": 25,
+      "ingredients": [
+        {"name": "buncis", "amount": 200, "unit": "g"},
+        {"name": "tempe", "amount": 150, "unit": "g"},
+        {"name": "bawang putih", "amount": 3, "unit": "siung"},
+        {"name": "bawang merah", "amount": 3, "unit": "siung"},
+        {"name": "cabai merah", "amount": 2, "unit": "buah"},
+        {"name": "kecap manis", "amount": 1, "unit": "sdm"},
+        {"name": "minyak goreng", "amount": 2, "unit": "sdm"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Potong buncis serong, potong tempe dadu kecil.", "timerSeconds": null},
+        {"text": "Goreng tempe hingga setengah kering, tiriskan.", "timerSeconds": 240},
+        {"text": "Tumis bawang putih, bawang merah, dan cabai merah iris hingga harum.", "timerSeconds": 90},
+        {"text": "Masukkan buncis, masak hingga layu.", "timerSeconds": 180},
+        {"text": "Masukkan tempe, kecap manis, dan garam, aduk rata lalu sajikan.", "timerSeconds": 60}
+      ]
+    },
+    {
+      "name": "Sup Jagung Telur",
+      "category": "Sayur & Sup",
+      "description": "Sup jagung kental dengan telur dan wortel.",
+      "servings": 4,
+      "cookTimeMinutes": 25,
+      "ingredients": [
+        {"name": "jagung manis", "amount": 2, "unit": "buah"},
+        {"name": "telur", "amount": 1, "unit": "butir"},
+        {"name": "wortel", "amount": 1, "unit": "buah"},
+        {"name": "daun bawang", "amount": 1, "unit": "batang"},
+        {"name": "bawang putih", "amount": 2, "unit": "siung"},
+        {"name": "tepung maizena", "amount": 1, "unit": "sdm"},
+        {"name": "merica bubuk", "amount": 0.5, "unit": "sdt"},
+        {"name": "air", "amount": 800, "unit": "ml"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Serut jagung dari bonggolnya, potong dadu wortel.", "timerSeconds": null},
+        {"text": "Tumis bawang putih cincang hingga harum.", "timerSeconds": 60},
+        {"text": "Tuang air, masukkan jagung dan wortel, rebus hingga empuk.", "timerSeconds": 600},
+        {"text": "Tuang larutan maizena sambil diaduk hingga mengental.", "timerSeconds": 120},
+        {"text": "Tuang telur kocok perlahan sambil diaduk, tambahkan merica dan garam.", "timerSeconds": 60},
+        {"text": "Taburi daun bawang dan sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Gado-Gado Sederhana",
+      "category": "Sayur & Sup",
+      "description": "Sayur rebus dengan saus kacang dan telur.",
+      "servings": 3,
+      "cookTimeMinutes": 40,
+      "ingredients": [
+        {"name": "kentang", "amount": 2, "unit": "buah"},
+        {"name": "kol", "amount": 100, "unit": "g"},
+        {"name": "tauge", "amount": 50, "unit": "g"},
+        {"name": "tahu", "amount": 4, "unit": "potong"},
+        {"name": "telur", "amount": 2, "unit": "butir"},
+        {"name": "kacang tanah", "amount": 100, "unit": "g"},
+        {"name": "bawang putih", "amount": 2, "unit": "siung"},
+        {"name": "cabai rawit", "amount": 3, "unit": "buah"},
+        {"name": "gula merah", "amount": 1, "unit": "sdm"},
+        {"name": "air", "amount": 100, "unit": "ml"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Rebus kentang dan telur hingga matang, kupas lalu potong.", "timerSeconds": 900},
+        {"text": "Rebus kol dan tauge sebentar, tiriskan.", "timerSeconds": 120},
+        {"text": "Goreng tahu hingga kecokelatan, potong-potong.", "timerSeconds": 240},
+        {"text": "Sangrai kacang tanah hingga harum.", "timerSeconds": 300},
+        {"text": "Haluskan kacang bersama bawang putih, cabai rawit, gula merah, garam, dan air hingga menjadi saus.", "timerSeconds": null},
+        {"text": "Tata sayur, kentang, tahu, dan telur, siram dengan saus kacang.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Tempe Mendoan",
+      "category": "Camilan",
+      "description": "Tempe tipis berbalut tepung berbumbu, digoreng setengah matang.",
+      "servings": 4,
+      "cookTimeMinutes": 25,
+      "ingredients": [
+        {"name": "tempe", "amount": 250, "unit": "g"},
+        {"name": "tepung terigu", "amount": 100, "unit": "g"},
+        {"name": "tepung maizena", "amount": 1, "unit": "sdm"},
+        {"name": "daun bawang", "amount": 2, "unit": "batang"},
+        {"name": "bawang putih", "amount": 2, "unit": "siung"},
+        {"name": "ketumbar bubuk", "amount": 1, "unit": "sdt"},
+        {"name": "air", "amount": 150, "unit": "ml"},
+        {"name": "minyak goreng", "amount": 400, "unit": "ml", "scalable": false},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Iris tempe tipis lebar.", "timerSeconds": null},
+        {"text": "Campur tepung terigu, maizena, daun bawang iris, bawang putih halus, ketumbar, garam, dan air.", "timerSeconds": null},
+        {"text": "Celupkan tempe ke dalam adonan hingga terlapis.", "timerSeconds": null},
+        {"text": "Goreng dalam minyak panas hingga setengah matang.", "timerSeconds": 180},
+        {"text": "Tiriskan dan sajikan dengan cabai rawit.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Bakwan Sayur",
+      "category": "Camilan",
+      "description": "Gorengan sayur renyah berisi kol, wortel, dan tauge.",
+      "servings": 4,
+      "cookTimeMinutes": 25,
+      "ingredients": [
+        {"name": "kol", "amount": 100, "unit": "g"},
+        {"name": "wortel", "amount": 1, "unit": "buah"},
+        {"name": "tauge", "amount": 50, "unit": "g"},
+        {"name": "tepung terigu", "amount": 100, "unit": "g"},
+        {"name": "telur", "amount": 1, "unit": "butir"},
+        {"name": "bawang putih", "amount": 2, "unit": "siung"},
+        {"name": "daun bawang", "amount": 1, "unit": "batang"},
+        {"name": "air", "amount": 100, "unit": "ml"},
+        {"name": "minyak goreng", "amount": 400, "unit": "ml", "scalable": false},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Iris tipis kol, wortel, dan daun bawang.", "timerSeconds": null},
+        {"text": "Campur tepung, telur, bawang putih halus, garam, dan air hingga adonan kental.", "timerSeconds": null},
+        {"text": "Masukkan sayuran dan tauge, aduk rata.", "timerSeconds": null},
+        {"text": "Goreng sesendok adonan dalam minyak panas hingga keemasan.", "timerSeconds": 300},
+        {"text": "Tiriskan dan sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Pisang Goreng",
+      "category": "Camilan",
+      "description": "Pisang goreng tepung renyah, manis alami.",
+      "servings": 4,
+      "cookTimeMinutes": 20,
+      "ingredients": [
+        {"name": "pisang", "amount": 6, "unit": "buah"},
+        {"name": "tepung terigu", "amount": 100, "unit": "g"},
+        {"name": "tepung beras", "amount": 2, "unit": "sdm"},
+        {"name": "gula pasir", "amount": 2, "unit": "sdm"},
+        {"name": "air", "amount": 120, "unit": "ml"},
+        {"name": "minyak goreng", "amount": 400, "unit": "ml", "scalable": false},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Campur tepung terigu, tepung beras, gula, garam, dan air hingga adonan kental.", "timerSeconds": null},
+        {"text": "Kupas pisang, belah menjadi dua bagian.", "timerSeconds": null},
+        {"text": "Celupkan pisang ke dalam adonan.", "timerSeconds": null},
+        {"text": "Goreng dalam minyak panas hingga kuning keemasan.", "timerSeconds": 300},
+        {"text": "Tiriskan dan sajikan hangat.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Tahu Crispy",
+      "category": "Camilan",
+      "description": "Tahu goreng berbalut tepung renyah dan gurih.",
+      "servings": 3,
+      "cookTimeMinutes": 20,
+      "ingredients": [
+        {"name": "tahu", "amount": 8, "unit": "potong"},
+        {"name": "tepung terigu", "amount": 5, "unit": "sdm"},
+        {"name": "tepung maizena", "amount": 3, "unit": "sdm"},
+        {"name": "bawang putih", "amount": 2, "unit": "siung"},
+        {"name": "merica bubuk", "amount": 0.5, "unit": "sdt"},
+        {"name": "air", "amount": 100, "unit": "ml"},
+        {"name": "minyak goreng", "amount": 400, "unit": "ml", "scalable": false},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Potong tahu sesuai selera, lumuri dengan bawang putih halus dan garam.", "timerSeconds": null},
+        {"text": "Campur tepung terigu, maizena, merica, dan sedikit garam.", "timerSeconds": null},
+        {"text": "Celupkan tahu ke dalam air, lalu gulingkan dalam tepung kering.", "timerSeconds": null},
+        {"text": "Goreng dalam minyak panas hingga garing.", "timerSeconds": 300},
+        {"text": "Tiriskan dan sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Perkedel Jagung",
+      "category": "Camilan",
+      "description": "Perkedel jagung manis gurih, enak untuk teman nasi.",
+      "servings": 4,
+      "cookTimeMinutes": 25,
+      "ingredients": [
+        {"name": "jagung manis", "amount": 2, "unit": "buah"},
+        {"name": "tepung terigu", "amount": 50, "unit": "g"},
+        {"name": "telur", "amount": 1, "unit": "butir"},
+        {"name": "daun bawang", "amount": 1, "unit": "batang"},
+        {"name": "bawang putih", "amount": 2, "unit": "siung"},
+        {"name": "seledri", "amount": 1, "unit": "batang"},
+        {"name": "ketumbar bubuk", "amount": 0.5, "unit": "sdt"},
+        {"name": "minyak goreng", "amount": 300, "unit": "ml", "scalable": false},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Serut jagung dari bonggolnya.", "timerSeconds": null},
+        {"text": "Campur jagung, tepung terigu, telur, daun bawang, seledri, bawang putih halus, ketumbar, dan garam.", "timerSeconds": null},
+        {"text": "Ambil satu sendok adonan, pipihkan.", "timerSeconds": null},
+        {"text": "Goreng dalam minyak panas hingga kuning keemasan.", "timerSeconds": 240},
+        {"text": "Tiriskan dan sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Kentang Goreng Renyah",
+      "category": "Camilan",
+      "description": "Kentang goreng renyah dengan lapisan maizena tipis.",
+      "servings": 3,
+      "cookTimeMinutes": 30,
+      "ingredients": [
+        {"name": "kentang", "amount": 400, "unit": "g"},
+        {"name": "tepung maizena", "amount": 2, "unit": "sdm"},
+        {"name": "merica bubuk", "amount": 0.5, "unit": "sdt"},
+        {"name": "minyak goreng", "amount": 500, "unit": "ml", "scalable": false},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Kupas kentang, potong memanjang.", "timerSeconds": null},
+        {"text": "Rendam dalam air dingin untuk mengurangi pati, tiriskan dan keringkan.", "timerSeconds": 600},
+        {"text": "Lumuri kentang dengan maizena, merica, dan garam.", "timerSeconds": null},
+        {"text": "Goreng dalam minyak panas hingga garing keemasan.", "timerSeconds": 420},
+        {"text": "Tiriskan dan sajikan segera.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Dadar Gulung",
+      "category": "Camilan",
+      "description": "Dadar hijau gulung isi kelapa manis.",
+      "servings": 4,
+      "cookTimeMinutes": 45,
+      "ingredients": [
+        {"name": "tepung terigu", "amount": 150, "unit": "g"},
+        {"name": "telur", "amount": 1, "unit": "butir"},
+        {"name": "air", "amount": 250, "unit": "ml"},
+        {"name": "daun pandan", "amount": 1, "unit": "lembar"},
+        {"name": "kelapa parut", "amount": 150, "unit": "g"},
+        {"name": "gula merah", "amount": 100, "unit": "g"},
+        {"name": "minyak goreng", "amount": 1, "unit": "sdm"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Rebus gula merah dan daun pandan dengan sedikit air hingga larut.", "timerSeconds": 300},
+        {"text": "Masukkan kelapa parut ke dalam larutan gula merah, masak hingga kering sebagai isian.", "timerSeconds": 600},
+        {"text": "Campur tepung terigu, telur, air, dan garam hingga adonan halus tanpa gumpalan.", "timerSeconds": null},
+        {"text": "Panaskan wajan datar berminyak tipis, dadar adonan tipis hingga matang.", "timerSeconds": 60},
+        {"text": "Isi dadar dengan kelapa manis, lalu gulung dan sajikan.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Singkong Goreng Bawang",
+      "category": "Camilan",
+      "description": "Singkong goreng empuk di dalam, renyah di luar.",
+      "servings": 4,
+      "cookTimeMinutes": 40,
+      "ingredients": [
+        {"name": "singkong", "amount": 500, "unit": "g"},
+        {"name": "bawang putih", "amount": 3, "unit": "siung"},
+        {"name": "garam", "amount": null, "unit": null},
+        {"name": "air", "amount": 1000, "unit": "ml"},
+        {"name": "minyak goreng", "amount": 400, "unit": "ml", "scalable": false},
+        {"name": "merica bubuk", "amount": 0.5, "unit": "sdt"}
+      ],
+      "steps": [
+        {"text": "Kupas singkong, potong dan buang batang tengahnya.", "timerSeconds": null},
+        {"text": "Rebus singkong bersama sedikit garam hingga setengah empuk.", "timerSeconds": 900},
+        {"text": "Tiriskan dan dinginkan, lumuri bawang putih halus dan merica.", "timerSeconds": null},
+        {"text": "Goreng dalam minyak panas hingga keemasan.", "timerSeconds": 420},
+        {"text": "Tiriskan dan sajikan hangat.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Martabak Telur Mini",
+      "category": "Camilan",
+      "description": "Martabak telur mini berisi bawang bombay dan daun bawang.",
+      "servings": 3,
+      "cookTimeMinutes": 30,
+      "ingredients": [
+        {"name": "tepung terigu", "amount": 150, "unit": "g"},
+        {"name": "telur", "amount": 3, "unit": "butir"},
+        {"name": "daun bawang", "amount": 2, "unit": "batang"},
+        {"name": "bawang bombay", "amount": 1, "unit": "buah"},
+        {"name": "air", "amount": 100, "unit": "ml"},
+        {"name": "merica bubuk", "amount": 0.5, "unit": "sdt"},
+        {"name": "minyak goreng", "amount": 3, "unit": "sdm"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Campur tepung terigu dengan air dan sedikit garam hingga adonan lentur.", "timerSeconds": null},
+        {"text": "Kocok telur dengan daun bawang iris, bawang bombay cincang, merica, dan garam.", "timerSeconds": null},
+        {"text": "Tipiskan adonan tepung, isi dengan adonan telur, lipat.", "timerSeconds": null},
+        {"text": "Panggang di wajan dengan minyak hingga kedua sisi cokelat.", "timerSeconds": 300},
+        {"text": "Potong-potong dan sajikan hangat.", "timerSeconds": null}
+      ]
+    },
+    {
+      "name": "Bubur Kacang Hijau",
+      "category": "Camilan",
+      "description": "Bubur kacang hijau manis dengan santan dan jahe.",
+      "servings": 5,
+      "cookTimeMinutes": 75,
+      "ingredients": [
+        {"name": "kacang hijau", "amount": 150, "unit": "g"},
+        {"name": "santan", "amount": 200, "unit": "ml"},
+        {"name": "gula merah", "amount": 100, "unit": "g"},
+        {"name": "jahe", "amount": 1, "unit": "ruas"},
+        {"name": "daun pandan", "amount": 1, "unit": "lembar"},
+        {"name": "air", "amount": 1000, "unit": "ml"},
+        {"name": "garam", "amount": null, "unit": null}
+      ],
+      "steps": [
+        {"text": "Cuci kacang hijau, rendam dalam air.", "timerSeconds": 1800},
+        {"text": "Rebus kacang hijau bersama jahe memar dan daun pandan hingga empuk dan pecah.", "timerSeconds": 2400},
+        {"text": "Masukkan gula merah, aduk hingga larut.", "timerSeconds": 180},
+        {"text": "Tuang santan dan garam sambil diaduk agar tidak pecah.", "timerSeconds": 300},
+        {"text": "Angkat dan sajikan hangat.", "timerSeconds": null}
+      ]
+    }
+  ]
+}

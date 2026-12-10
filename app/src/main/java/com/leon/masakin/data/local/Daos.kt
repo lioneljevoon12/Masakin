@@ -1,0 +1,49 @@
+package com.leon.masakin.data.local
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Transaction
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface RecipeDao {
+    @Transaction
+    @Query("SELECT * FROM recipes ORDER BY name COLLATE NOCASE")
+    fun observeAll(): Flow<List<RecipeWithDetails>>
+
+    @Transaction
+    @Query("SELECT * FROM recipes WHERE id = :id")
+    fun observeById(id: Long): Flow<RecipeWithDetails?>
+
+    @Query("SELECT COUNT(*) FROM recipes")
+    suspend fun count(): Int
+
+    @Query("UPDATE recipes SET isFavorite = :favorite WHERE id = :id")
+    suspend fun setFavorite(id: Long, favorite: Boolean)
+
+    @Insert
+    suspend fun insertRecipe(recipe: RecipeEntity): Long
+
+    @Insert
+    suspend fun insertRecipeIngredients(items: List<RecipeIngredientEntity>)
+
+    @Insert
+    suspend fun insertSteps(steps: List<RecipeStepEntity>)
+}
+
+@Dao
+interface IngredientDao {
+    @Query("SELECT * FROM ingredients ORDER BY name")
+    fun observeAll(): Flow<List<IngredientEntity>>
+
+    @Query("SELECT * FROM ingredients WHERE name = :name LIMIT 1")
+    suspend fun findByName(name: String): IngredientEntity?
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert(ingredient: IngredientEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertAll(ingredients: List<IngredientEntity>): List<Long>
+}

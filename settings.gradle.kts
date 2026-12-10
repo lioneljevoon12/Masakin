@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Masakin source"
+rootProject.name = "Masakin"
 include(":app")
  

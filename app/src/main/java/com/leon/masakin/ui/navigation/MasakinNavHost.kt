@@ -1,0 +1,86 @@
+package com.leon.masakin.ui.navigation
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.leon.masakin.R
+import com.leon.masakin.ui.screens.pantry.PantryScreen
+import com.leon.masakin.ui.screens.recipes.RecipesScreen
+import com.leon.masakin.ui.screens.shopping.ShoppingScreen
+import com.leon.masakin.util.appContainer
+
+/** Akar UI: menunggu seed selesai, lalu menampilkan navigasi. */
+@Composable
+fun MasakinRoot() {
+    val isReady by LocalContext.current.appContainer.isReady.collectAsState()
+    if (isReady) {
+        MasakinNavHost()
+    } else {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                CircularProgressIndicator()
+                Text(stringResource(R.string.loading_recipes), Modifier.padding(top = 16.dp))
+            }
+        }
+    }
+}
+
+@Composable
+fun MasakinNavHost() {
+    val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = backStackEntry?.destination
+
+    Scaffold(
+        bottomBar = {
+            NavigationBar {
+                TopLevelDestination.entries.forEach { tab ->
+                    val label = stringResource(tab.labelRes)
+                    NavigationBarItem(
+                        selected = currentDestination?.hierarchy?.any { it.route == tab.route } == true,
+                        onClick = {
+                            navController.navigate(tab.route) {
+                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        icon = { Icon(tab.icon, contentDescription = label) },
+                        label = { Text(label) },
+                    )
+                }
+            }
+        },
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = Routes.RECIPES,
+            modifier = Modifier.padding(innerPadding),
+        ) {
+            composable(Routes.RECIPES) { RecipesScreen() }
+            composable(Routes.PANTRY) { PantryScreen() }
+            composable(Routes.SHOPPING) { ShoppingScreen() }
+        }
+    }
+}

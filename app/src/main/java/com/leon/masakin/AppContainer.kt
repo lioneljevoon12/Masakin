@@ -1,0 +1,33 @@
+package com.leon.masakin
+
+import android.content.Context
+import com.leon.masakin.data.local.MasakinDatabase
+import com.leon.masakin.data.repository.LocalRecipeRepository
+import com.leon.masakin.data.repository.RecipeRepository
+import com.leon.masakin.data.seed.SeedLoader
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+
+/** Penyedia dependensi manual (tanpa Hilt). Dipegang oleh [MasakinApp]. */
+class AppContainer(context: Context) {
+    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val database = MasakinDatabase.create(context)
+
+    val recipeRepository: RecipeRepository = LocalRecipeRepository(database.recipeDao())
+
+    private val _isReady = MutableStateFlow(false)
+
+    /** true setelah seed resep selesai dimuat (hanya lama pada peluncuran pertama). */
+    val isReady: StateFlow<Boolean> = _isReady
+
+    init {
+        appScope.launch {
+            SeedLoader(context.applicationContext, database).seedIfEmpty()
+            _isReady.value = true
+        }
+    }
+}
