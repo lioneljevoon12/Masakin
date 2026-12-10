@@ -1,6 +1,7 @@
 package com.leon.masakin.ui.navigation
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -19,12 +20,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavType
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.leon.masakin.R
+import com.leon.masakin.ui.screens.detail.DetailScreen
 import com.leon.masakin.ui.screens.pantry.PantryScreen
 import com.leon.masakin.ui.screens.recipes.RecipesScreen
 import com.leon.masakin.ui.screens.shopping.ShoppingScreen
@@ -52,9 +56,15 @@ fun MasakinNavHost() {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
 
+    val showBottomBar = TopLevelDestination.entries.any { tab ->
+        currentDestination?.hierarchy?.any { it.route == tab.route } == true
+    }
+
     Scaffold(
+        // Setiap layar mengurus inset-nya sendiri (edge-to-edge).
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
-            NavigationBar {
+            if (showBottomBar) NavigationBar {
                 TopLevelDestination.entries.forEach { tab ->
                     val label = stringResource(tab.labelRes)
                     NavigationBarItem(
@@ -78,9 +88,20 @@ fun MasakinNavHost() {
             startDestination = Routes.RECIPES,
             modifier = Modifier.padding(innerPadding),
         ) {
-            composable(Routes.RECIPES) { RecipesScreen() }
+            composable(Routes.RECIPES) {
+                RecipesScreen(onRecipeClick = { navController.navigate(Routes.detail(it)) })
+            }
             composable(Routes.PANTRY) { PantryScreen() }
             composable(Routes.SHOPPING) { ShoppingScreen() }
+            composable(
+                route = Routes.DETAIL,
+                arguments = listOf(navArgument(Routes.DETAIL_ARG) { type = NavType.LongType }),
+            ) { entry ->
+                DetailScreen(
+                    recipeId = entry.arguments?.getLong(Routes.DETAIL_ARG) ?: 0L,
+                    onBack = { navController.popBackStack() },
+                )
+            }
         }
     }
 }

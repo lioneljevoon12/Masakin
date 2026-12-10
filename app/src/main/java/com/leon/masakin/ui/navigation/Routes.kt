@@ -12,6 +12,11 @@ object Routes {
     const val RECIPES = "recipes"
     const val PANTRY = "pantry"
     const val SHOPPING = "shopping"
+
+    const val DETAIL_ARG = "recipeId"
+    const val DETAIL = "detail/{$DETAIL_ARG}"
+
+    fun detail(recipeId: Long) = "detail/$recipeId"
 }
 
 /** Tab pada bottom navigation. */

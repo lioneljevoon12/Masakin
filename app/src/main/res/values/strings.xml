@@ -8,5 +8,38 @@
 
     <string name="loading_recipes">Menyiapkan resep…</string>
     <string name="coming_soon">Segera hadir</string>
-    <string name="recipe_count_format">%1$d resep tersedia</string>
+    <string name="back">Kembali</string>
+
+    <!-- Tab Resep -->
+    <string name="search_recipes_hint">Cari resep</string>
+    <string name="clear_search">Hapus pencarian</string>
+    <string name="category_all">Semua</string>
+    <string name="filter_favorites">Favorit</string>
+    <string name="recipes_empty_title">Resep tidak ditemukan</string>
+    <string name="recipes_empty_message">Coba kata kunci atau kategori lain.</string>
+    <string name="favorites_empty_title">Belum ada resep favorit</string>
+    <string name="favorites_empty_message">Ketuk ikon hati pada resep untuk menyimpannya di sini.</string>
+
+    <!-- Kartu resep -->
+    <string name="cook_time_format">%1$d menit</string>
+    <string name="servings_format">%1$d porsi</string>
+    <string name="add_favorite">Tambahkan ke favorit</string>
+    <string name="remove_favorite">Hapus dari favorit</string>
+
+    <!-- Emoji thumbnail kategori -->
+    <string name="emoji_rice_noodle">🍜</string>
+    <string name="emoji_side_dish">🍗</string>
+    <string name="emoji_veg_soup">🥗</string>
+    <string name="emoji_snack">🍌</string>
+    <string name="emoji_default">🍽️</string>
+
+    <!-- Detail -->
+    <string name="recipe_not_found">Resep tidak ditemukan</string>
+    <string name="servings_label">Porsi</string>
+    <string name="decrease_servings">Kurangi porsi</string>
+    <string name="increase_servings">Tambah porsi</string>
+    <string name="unit_original">Satuan asli</string>
+    <string name="unit_metric">Metrik</string>
+    <string name="ingredients_title">Bahan</string>
+    <string name="steps_title">Langkah</string>
 </resources>
