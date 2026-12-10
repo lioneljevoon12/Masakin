@@ -28,6 +28,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.leon.masakin.R
+import com.leon.masakin.ui.screens.cook.CookScreen
 import com.leon.masakin.ui.screens.detail.DetailScreen
 import com.leon.masakin.ui.screens.pantry.PantryScreen
 import com.leon.masakin.ui.screens.recipes.RecipesScreen
@@ -102,6 +103,16 @@ fun MasakinNavHost() {
                 DetailScreen(
                     recipeId = entry.arguments?.getLong(Routes.DETAIL_ARG) ?: 0L,
                     onBack = { navController.popBackStack() },
+                    onStartCooking = { navController.navigate(Routes.cook(it)) },
+                )
+            }
+            composable(
+                route = Routes.COOK,
+                arguments = listOf(navArgument(Routes.DETAIL_ARG) { type = NavType.LongType }),
+            ) { entry ->
+                CookScreen(
+                    recipeId = entry.arguments?.getLong(Routes.DETAIL_ARG) ?: 0L,
+                    onExit = { navController.popBackStack() },
                 )
             }
         }

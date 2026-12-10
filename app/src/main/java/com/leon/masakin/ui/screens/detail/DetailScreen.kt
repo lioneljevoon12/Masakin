@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -20,6 +22,8 @@ import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -51,7 +55,7 @@ import com.leon.masakin.util.appContainer
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DetailScreen(recipeId: Long, onBack: () -> Unit) {
+fun DetailScreen(recipeId: Long, onBack: () -> Unit, onStartCooking: (Long) -> Unit) {
     val viewModel: DetailViewModel = viewModel(
         key = "detail-$recipeId",
         factory = DetailViewModel.factory(LocalContext.current.appContainer, recipeId),
@@ -68,6 +72,28 @@ fun DetailScreen(recipeId: Long, onBack: () -> Unit) {
                     }
                 },
             )
+        },
+        bottomBar = {
+            val canCook = state.recipe?.steps?.isNotEmpty() == true
+            if (canCook) {
+                Surface(tonalElevation = 3.dp) {
+                    Button(
+                        onClick = { onStartCooking(recipeId) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .navigationBarsPadding()
+                            .padding(16.dp)
+                            .height(56.dp),
+                    ) {
+                        Icon(Icons.Filled.PlayArrow, contentDescription = null)
+                        Text(
+                            stringResource(R.string.cook_start),
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.padding(start = 8.dp),
+                        )
+                    }
+                }
+            }
         },
     ) { innerPadding ->
         val recipe = state.recipe

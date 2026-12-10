@@ -62,4 +62,31 @@
     <string name="ingredient_in_pantry">Ada di kulkas</string>
     <string name="ingredient_missing">Kurang</string>
     <string name="ingredient_staple">Bahan dasar</string>
+    <!-- Detail: mulai masak -->
+    <string name="cook_start">Mulai Masak</string>
+
+    <!-- Mode masak -->
+    <string name="cook_step_progress">Langkah %1$d dari %2$d</string>
+    <string name="cook_previous">Sebelumnya</string>
+    <string name="cook_next">Berikutnya</string>
+    <string name="cook_done">Selesai</string>
+    <string name="cook_close">Tutup mode masak</string>
+    <string name="cook_exit_title">Keluar dari mode masak?</string>
+    <string name="cook_exit_message">Timer yang sedang berjalan akan dihentikan.</string>
+    <string name="cook_exit_confirm">Keluar</string>
+    <string name="cook_exit_cancel">Lanjut masak</string>
+    <string name="cook_no_steps">Resep ini belum punya langkah.</string>
+
+    <!-- Timer -->
+    <string name="timers_title">Timer</string>
+    <string name="timer_start_format">Mulai timer %1$s</string>
+    <string name="timer_label_format">Langkah %1$d: %2$s</string>
+    <string name="timer_limit_reached">Maksimal 5 timer berjalan bersamaan</string>
+    <string name="timer_finished_banner">Timer %1$s selesai</string>
+    <string name="timer_dismiss">Tutup</string>
+    <string name="timer_pause">Jeda</string>
+    <string name="timer_resume">Lanjut</string>
+    <string name="timer_reset">Ulangi</string>
+    <string name="timer_remove">Hapus timer</string>
+    <string name="timer_finished_status">Selesai</string>
 </resources>
