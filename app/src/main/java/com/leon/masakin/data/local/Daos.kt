@@ -66,3 +66,28 @@ interface PantryDao {
     @Query("DELETE FROM pantry_items")
     suspend fun clear()
 }
+
+@Dao
+interface ShoppingDao {
+    @Transaction
+    @Query("SELECT * FROM shopping_items ORDER BY id")
+    fun observeAll(): Flow<List<ShoppingItemWithIngredient>>
+
+    @Insert
+    suspend fun insertAll(items: List<ShoppingItemEntity>)
+
+    @Query("DELETE FROM shopping_items WHERE recipeId = :recipeId")
+    suspend fun deleteByRecipe(recipeId: Long)
+
+    @Query("UPDATE shopping_items SET checked = :checked WHERE id IN (:ids)")
+    suspend fun setChecked(ids: List<Long>, checked: Boolean)
+
+    @Query("DELETE FROM shopping_items WHERE id IN (:ids)")
+    suspend fun delete(ids: List<Long>)
+
+    @Query("DELETE FROM shopping_items WHERE checked = 1")
+    suspend fun deleteChecked()
+
+    @Query("DELETE FROM shopping_items")
+    suspend fun clear()
+}

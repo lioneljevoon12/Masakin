@@ -21,6 +21,7 @@ abstract class MasakinDatabase : RoomDatabase() {
     abstract fun recipeDao(): RecipeDao
     abstract fun ingredientDao(): IngredientDao
     abstract fun pantryDao(): PantryDao
+    abstract fun shoppingDao(): ShoppingDao
 
     companion object {
         private const val NAME = "masakin.db"

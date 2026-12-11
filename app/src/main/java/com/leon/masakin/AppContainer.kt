@@ -4,8 +4,10 @@ import android.content.Context
 import com.leon.masakin.data.local.MasakinDatabase
 import com.leon.masakin.data.repository.LocalRecipeRepository
 import com.leon.masakin.data.repository.LocalPantryRepository
+import com.leon.masakin.data.repository.LocalShoppingRepository
 import com.leon.masakin.data.repository.PantryRepository
 import com.leon.masakin.data.repository.RecipeRepository
+import com.leon.masakin.data.repository.ShoppingRepository
 import com.leon.masakin.data.seed.SeedLoader
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,6 +23,7 @@ class AppContainer(context: Context) {
 
     val recipeRepository: RecipeRepository = LocalRecipeRepository(database.recipeDao())
     val pantryRepository: PantryRepository = LocalPantryRepository(database)
+    val shoppingRepository: ShoppingRepository = LocalShoppingRepository(database)
 
     private val _isReady = MutableStateFlow(false)
 

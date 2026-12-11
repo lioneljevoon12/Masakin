@@ -118,6 +118,13 @@ data class ShoppingItemEntity(
     @ColumnInfo(defaultValue = "0") val checked: Boolean = false,
 )
 
+/** Baris belanja beserta data master bahannya. */
+data class ShoppingItemWithIngredient(
+    @Embedded val item: ShoppingItemEntity,
+    @Relation(parentColumn = "ingredientId", entityColumn = "id")
+    val ingredient: IngredientEntity,
+)
+
 /** Baris bahan resep beserta data master bahannya. */
 data class RecipeIngredientWithIngredient(
     @Embedded val link: RecipeIngredientEntity,

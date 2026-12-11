@@ -7,7 +7,6 @@
     <string name="nav_shopping">Belanja</string>
 
     <string name="loading_recipes">Menyiapkan resep…</string>
-    <string name="coming_soon">Segera hadir</string>
     <string name="back">Kembali</string>
 
     <!-- Tab Resep -->
@@ -89,4 +88,25 @@
     <string name="timer_reset">Ulangi</string>
     <string name="timer_remove">Hapus timer</string>
     <string name="timer_finished_status">Selesai</string>
+
+    <!-- Belanja -->
+    <string name="shopping_title">Belanja</string>
+    <string name="shopping_empty_title">Daftar belanja kosong</string>
+    <string name="shopping_empty_message">Buka resep lalu ketuk “Tambah yang kurang ke belanja”.</string>
+    <string name="emoji_shopping">🛒</string>
+    <string name="shopping_bought_title">Sudah dibeli</string>
+    <string name="shopping_clear_bought">Hapus yang sudah dibeli</string>
+    <string name="shopping_clear_all">Kosongkan semua</string>
+    <string name="shopping_clear_all_title">Kosongkan daftar belanja?</string>
+    <string name="shopping_clear_all_message">Semua bahan di daftar belanja akan dihapus.</string>
+    <string name="shopping_clear_all_confirm">Kosongkan</string>
+    <string name="shopping_clear_all_cancel">Batal</string>
+    <string name="shopping_share">Bagikan</string>
+    <string name="shopping_share_chooser">Bagikan daftar belanja</string>
+    <string name="shopping_share_header">Daftar belanja Masakin</string>
+    <string name="shopping_delete_format">Hapus %1$s dari daftar belanja</string>
+    <string name="shopping_add_missing">Tambah yang kurang ke belanja</string>
+    <string name="shopping_added_format">%1$d bahan ditambahkan ke belanja</string>
+    <string name="shopping_nothing_missing">Semua bahan sudah ada di kulkas</string>
+    <string name="shopping_view">Lihat</string>
 </resources>

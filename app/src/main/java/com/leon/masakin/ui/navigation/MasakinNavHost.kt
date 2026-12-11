@@ -21,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavType
+import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -70,13 +71,7 @@ fun MasakinNavHost() {
                     val label = stringResource(tab.labelRes)
                     NavigationBarItem(
                         selected = currentDestination?.hierarchy?.any { it.route == tab.route } == true,
-                        onClick = {
-                            navController.navigate(tab.route) {
-                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
+                        onClick = { navController.navigateToTab(tab.route) },
                         icon = { Icon(tab.icon, contentDescription = label) },
                         label = { Text(label) },
                     )
@@ -104,6 +99,7 @@ fun MasakinNavHost() {
                     recipeId = entry.arguments?.getLong(Routes.DETAIL_ARG) ?: 0L,
                     onBack = { navController.popBackStack() },
                     onStartCooking = { navController.navigate(Routes.cook(it)) },
+                    onOpenShopping = { navController.navigateToTab(Routes.SHOPPING) },
                 )
             }
             composable(
@@ -116,5 +112,14 @@ fun MasakinNavHost() {
                 )
             }
         }
+    }
+}
+
+/** Pindah ke tab level atas dengan menyimpan dan memulihkan state tab, seperti bottom bar. */
+private fun NavController.navigateToTab(route: String) {
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
     }
 }

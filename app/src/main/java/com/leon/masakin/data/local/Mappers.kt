@@ -3,6 +3,7 @@ package com.leon.masakin.data.local
 import com.leon.masakin.domain.model.Ingredient
 import com.leon.masakin.domain.model.Recipe
 import com.leon.masakin.domain.model.RecipeIngredient
+import com.leon.masakin.domain.model.ShoppingItem
 import com.leon.masakin.domain.model.Step
 
 fun IngredientEntity.toDomain() = Ingredient(id = id, name = name, category = category, isStaple = isStaple)
@@ -13,6 +14,15 @@ fun RecipeIngredientWithIngredient.toDomain() = RecipeIngredient(
     unit = link.unit,
     note = link.note,
     scalable = link.scalable,
+)
+
+fun ShoppingItemWithIngredient.toDomain() = ShoppingItem(
+    id = item.id,
+    ingredient = ingredient.toDomain(),
+    recipeId = item.recipeId,
+    amount = item.amount,
+    unit = item.unit,
+    checked = item.checked,
 )
 
 fun RecipeWithDetails.toDomain() = Recipe(
