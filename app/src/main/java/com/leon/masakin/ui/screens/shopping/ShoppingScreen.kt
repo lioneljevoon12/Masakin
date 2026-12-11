@@ -116,7 +116,7 @@ private fun ShoppingContent(
 ) {
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, top = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -143,7 +143,7 @@ private fun ShoppingContent(
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
         ) {
             list.toBuy.forEach { group ->
                 item(key = "header-${group.category}") { SectionHeader(group.category) }
