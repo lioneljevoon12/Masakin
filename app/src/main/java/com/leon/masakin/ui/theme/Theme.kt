@@ -80,5 +80,10 @@ fun MasakinTheme(
         darkTheme -> DarkColors
         else -> LightColors
     }
-    MaterialTheme(colorScheme = colorScheme, content = content)
+    MaterialTheme(
+        colorScheme = colorScheme,
+        typography = MasakinTypography,
+        shapes = MasakinShapes,
+        content = content,
+    )
 }

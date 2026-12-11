@@ -109,4 +109,8 @@
     <string name="shopping_added_format">%1$d bahan ditambahkan ke belanja</string>
     <string name="shopping_nothing_missing">Semua bahan sudah ada di kulkas</string>
     <string name="shopping_view">Lihat</string>
+
+    <!-- Beranda -->
+    <string name="recipes_greeting">Mau masak apa hari ini?</string>
+    <string name="recipes_greeting_sub">Pilih resep atau cek isi kulkasmu.</string>
 </resources>

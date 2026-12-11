@@ -19,11 +19,11 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -121,7 +121,7 @@ private fun ShoppingContent(
         ) {
             Text(
                 stringResource(R.string.shopping_title),
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.weight(1f),
             )
             if (list.toBuy.isNotEmpty()) {
@@ -194,7 +194,11 @@ private fun ShoppingRow(
     modifier: Modifier = Modifier,
 ) {
     val name = line.ingredient.name
-    Column(modifier) {
+    Surface(
+        modifier = modifier.fillMaxWidth().padding(bottom = 8.dp),
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -227,7 +231,6 @@ private fun ShoppingRow(
                 )
             }
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     }
 }
 

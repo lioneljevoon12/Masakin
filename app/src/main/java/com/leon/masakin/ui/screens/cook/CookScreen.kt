@@ -2,6 +2,7 @@ package com.leon.masakin.ui.screens.cook
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -215,6 +216,7 @@ private fun StepPage(
             FilledTonalButton(
                 onClick = { onStartTimer(label, seconds) },
                 enabled = canAddTimer && !alreadyRunning,
+                shape = CircleShape,
             ) {
                 Icon(Icons.Filled.Timer, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
                 Text(stringResource(R.string.timer_start_format, TimerLogic.formatDuration(seconds)))
@@ -246,10 +248,12 @@ private fun StepNavigation(
             OutlinedButton(
                 onClick = onPrevious,
                 enabled = pagerState.currentPage > 0,
+                shape = CircleShape,
                 modifier = Modifier.weight(1f).height(56.dp),
             ) { Text(stringResource(R.string.cook_previous), style = MaterialTheme.typography.titleMedium) }
             Button(
                 onClick = if (isLast) onFinish else onNext,
+                shape = CircleShape,
                 modifier = Modifier.weight(1f).height(56.dp),
             ) {
                 Text(

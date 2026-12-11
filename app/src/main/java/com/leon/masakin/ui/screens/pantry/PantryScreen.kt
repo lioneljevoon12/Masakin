@@ -25,14 +25,16 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -42,6 +44,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.leon.masakin.R
 import com.leon.masakin.ui.components.EmptyState
 import com.leon.masakin.ui.components.MatchCard
+import com.leon.masakin.ui.components.PillTextField
 import com.leon.masakin.util.appContainer
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -64,7 +67,7 @@ fun PantryScreen(onRecipeClick: (Long) -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(R.string.pantry_title),
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.headlineMedium,
                     modifier = Modifier.weight(1f),
                 )
                 if (state.pantry.isNotEmpty()) {
@@ -73,12 +76,11 @@ fun PantryScreen(onRecipeClick: (Long) -> Unit) {
             }
         }
         item {
-            OutlinedTextField(
+            PillTextField(
                 value = state.query,
                 onValueChange = viewModel::onQueryChange,
+                placeholder = stringResource(R.string.pantry_input_hint),
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text(stringResource(R.string.pantry_input_hint)) },
-                singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { viewModel.onSubmit() }),
             )
@@ -159,21 +161,25 @@ private fun OutlinedSuggestionList(
     createLabel: String?,
     onCreate: () -> Unit,
 ) {
-    Column {
-        suggestions.forEachIndexed { index, name ->
-            ListItem(
-                headlineContent = { Text(name) },
-                leadingContent = { Icon(Icons.Filled.Add, contentDescription = null) },
-                modifier = Modifier.clickable { onPick(index) },
-            )
-            HorizontalDivider()
-        }
-        if (createLabel != null) {
-            ListItem(
-                headlineContent = { Text(createLabel) },
-                leadingContent = { Icon(Icons.Filled.Add, contentDescription = null) },
-                modifier = Modifier.clickable(onClick = onCreate),
-            )
+    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+        Column {
+            suggestions.forEachIndexed { index, name ->
+                ListItem(
+                    headlineContent = { Text(name) },
+                    leadingContent = { Icon(Icons.Filled.Add, contentDescription = null) },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier.clickable { onPick(index) },
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            }
+            if (createLabel != null) {
+                ListItem(
+                    headlineContent = { Text(createLabel) },
+                    leadingContent = { Icon(Icons.Filled.Add, contentDescription = null) },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier.clickable(onClick = onCreate),
+                )
+            }
         }
     }
 }
