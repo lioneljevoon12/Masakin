@@ -19,6 +19,11 @@ android {
         versionCode = 1
         versionName = "1.0"
 
+        // Pustaka ML Kit membawa kode native per arsitektur; x86 32-bit sudah jarang sehingga dibuang agar APK lebih kecil.
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+        }
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

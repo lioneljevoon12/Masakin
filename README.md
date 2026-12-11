@@ -2,7 +2,7 @@
 
 Aplikasi resep masakan Indonesia untuk Android yang **offline-first**. Pembedanya: kamu memasukkan bahan yang ada di kulkas, lalu Masakin merekomendasikan resep yang bisa dimasak, diurutkan dari bahan yang paling lengkap. Dibuat dengan **Kotlin native** dan Jetpack Compose sebagai proyek portofolio.
 
-> Fase 1 (dokumen ini): 100% offline, tanpa akun dan tanpa backend. Aplikasi hanya meminta izin `VIBRATE`, tidak ada izin `INTERNET`.
+> Fase 1 (dokumen ini): 100% offline, tanpa akun dan tanpa backend. Izin yang dipakai: `VIBRATE` (getar timer) dan `CAMERA` (hanya untuk fitur eksperimental pindai bahan, diminta saat fitur dibuka). Tidak ada izin `INTERNET` (ML Kit menambahkannya lewat manifest merge, lalu dibuang secara eksplisit karena model sudah ikut APK).
 
 ## Fitur
 
@@ -12,6 +12,7 @@ Aplikasi resep masakan Indonesia untuk Android yang **offline-first**. Pembedany
 - **Mode masak:** satu langkah per layar dengan teks besar, layar tetap menyala, beberapa timer paralel (maksimal 5), getar dan bunyi saat timer selesai. Pengaturan di layar masak: getar, bunyi, tombol volume untuk pindah langkah (bawah = berikutnya, atas = sebelumnya), dan lambaian tangan di atas sensor jarak untuk lanjut. Getar singkat tiap pindah langkah.
 - **Belanja:** tombol "Tambah yang kurang ke belanja" di detail resep. Bahan dari beberapa resep digabung otomatis (1000 g + 500 g tampil "1,5 kg"), dikelompokkan per kategori bahan, bisa dicentang, dihapus, dan dibagikan sebagai teks. Rencana belanja: pilih beberapa resep sekaligus, semua bahan kurangnya digabung jadi satu daftar.
 - **Fitur pintar:** tombol "Acak resep" (memilih dari resep yang paling lengkap bahannya), saran pengganti bahan yang kurang (yang ada di kulkas didahulukan), dan penyaring hasil kulkas "siap masak / maks. 1 atau 2 kurang".
+- **Pindai bahan (eksperimental):** foto bahan di tab Kulkas dikenali ML Kit (model bawaan, jalan offline, foto tidak disimpan), lalu kamu mengonfirmasi bahan yang terdeteksi sebelum masuk kulkas. Model dasar hanya punya label umum, jadi sebagian bahan tidak dikenali; label yang dilihat model ditampilkan agar jelas.
 - **Tampilan:** Material 3, mode gelap, edge-to-edge, ikon launcher adaptive bertema dapur.
 
 ## Tech stack
@@ -97,6 +98,8 @@ Unit test ada di `app/src/test`, berfokus pada `domain/logic` dan validasi seed:
 
 ## Keterbatasan yang diketahui
 
+- **Pindai bahan masih eksperimental.** Akurasinya terbatas pada label umum ML Kit (telur, tomat, wortel, dll.) dan sangat bergantung pada cahaya dan jarak foto. Perintah suara belum ada (lihat Roadmap).
+- **Ukuran APK debug ~50–70 MB** karena model dan pustaka ML Kit ikut dibundel.
 - **Timer hanya berjalan saat aplikasi di layar.** Tidak ada notifikasi atau service latar belakang (di luar lingkup). Bila aplikasi ditutup atau mode masak ditinggalkan, timer berhenti.
 - Konversi sdm ke gram memakai tabel perkiraan untuk bahan umum. Bahan di luar tabel dikonversi ke ml.
 - Menekan "Tambah yang kurang ke belanja" lagi untuk resep yang sama mengganti baris lama dan menghapus status centangnya.
@@ -123,6 +126,9 @@ Unit test ada di `app/src/test`, berfokus pada `domain/logic` dan validasi seed:
 - Menu mingguan
 - Scan bahan lewat kamera
 - Timer yang tetap berjalan di latar belakang dengan notifikasi
+- Perintah suara untuk mode masak (butuh izin mikrofon; pengenalan suara offline belum konsisten di Android)
+- Model pengenal bahan khusus masakan Indonesia (TFLite) agar pindai bahan lebih akurat
+- Foto resep berlisensi jelas
 - Dukungan beberapa bahasa dan layout tablet
 
 ## Penulis

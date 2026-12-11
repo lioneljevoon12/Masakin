@@ -3,7 +3,7 @@
 Aplikasi resep masakan Indonesia, **offline-first**. Pembeda: pengguna memasukkan bahan di kulkas, aplikasi merekomendasikan resep yang bisa dimasak (diurutkan dari bahan paling lengkap). Proyek portofolio, kode harus sederhana dan mudah dijelaskan.
 
 ## Ruang lingkup
-- **Fase 1 (sekarang):** 100% offline. Tanpa akun/login/backend. Permission hanya `VIBRATE` (JANGAN tambah `INTERNET`).
+- **Fase 1 (sekarang):** 100% offline. Tanpa akun/login/backend. Permission: `VIBRATE`, dan `CAMERA` khusus fitur eksperimental pindai bahan (JANGAN tambah `INTERNET`; `RECORD_AUDIO` hanya bila pengguna menyetujui perintah suara).
 - **Fase 2 (bukan pekerjaan ini):** platform komunitas online (akun, upload/berbagi resep, forum, komentar, sinkronisasi). Jangan implementasikan, jangan tambah library/kolom DB untuk itu. Cukup catat di bagian Roadmap README.
 - Di luar lingkup: gambar internet, scan kamera, notifikasi background, multi-bahasa, layout tablet khusus.
 - Jangan menambah fitur di luar PRD (resep, kulkas, detail+skala porsi, mode masak+timer, belanja). Ide tambahan masuk Roadmap README saja.
@@ -47,7 +47,7 @@ Commit lokal per milestone dengan Conventional Commits (`feat:`, `fix:`, `test:`
 M1 fondasi, M2 resep + detail (skala/konversi), M3 kulkas + pencocokan, M4 mode masak + timer, M5 belanja, M6 poles + README + APK. Build dan test harus hijau di akhir tiap milestone.
 
 ## Perluasan lingkup yang disetujui pengguna (setelah M6)
-Pengguna meminta redesain UI modern dan fitur tambahan, jadi aturan "jangan menambah fitur di luar PRD" dan "hanya VIBRATE" berlaku sebagian. Rencana: M7 redesain UI (selesai), M8 atribut resep (daerah, kesulitan, pedas, waktu makan, teknik, vegetarian) + filter (selesai), M9 mode masak (toggle getar/bunyi, haptic per langkah, tombol volume, lambaian sensor jarak), M10 fitur pintar (rencana mingguan, saran pengganti bahan, filter kurang 1-2 bahan, "masak apa hari ini"), M11 eksperimen kamera (ML Kit apa adanya, izin CAMERA) dan perintah suara (RECORD_AUDIO) hanya setelah pengguna menyetujui izinnya. Fase 2 (online) tetap di luar lingkup. Foto resep: belum diputuskan (jangan memakai gambar Pinterest/Google; sumber harus berlisensi jelas).
+Pengguna meminta redesain UI modern dan fitur tambahan, jadi aturan "jangan menambah fitur di luar PRD" dan "hanya VIBRATE" berlaku sebagian. Rencana: M7 redesain UI (selesai), M8 atribut resep (daerah, kesulitan, pedas, waktu makan, teknik, vegetarian) + filter (selesai), M9 mode masak (toggle getar/bunyi, haptic per langkah, tombol volume, lambaian sensor jarak), M10 fitur pintar (rencana mingguan, saran pengganti bahan, filter kurang 1-2 bahan, "masak apa hari ini"), M11 eksperimen kamera (ML Kit apa adanya, izin CAMERA; selesai, belum diuji di perangkat) dan perintah suara (RECORD_AUDIO; belum dikerjakan, di Roadmap). Fase 2 (online) tetap di luar lingkup. Foto resep: belum diputuskan (jangan memakai gambar Pinterest/Google; sumber harus berlisensi jelas).
 
 ## Keputusan yang sengaja menyimpang dari PRD
 - Dynamic color default mati (`dynamicColor = false` di `MasakinTheme`) supaya identitas terakota konsisten.
