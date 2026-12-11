@@ -2,6 +2,7 @@ package com.leon.masakin.data.local
 
 import com.leon.masakin.domain.model.Ingredient
 import com.leon.masakin.domain.model.Recipe
+import com.leon.masakin.domain.model.Regions
 import com.leon.masakin.domain.model.RecipeIngredient
 import com.leon.masakin.domain.model.ShoppingItem
 import com.leon.masakin.domain.model.Step
@@ -33,6 +34,12 @@ fun RecipeWithDetails.toDomain() = Recipe(
     servings = recipe.servings,
     cookTimeMinutes = recipe.cookTimeMinutes,
     isFavorite = recipe.isFavorite,
+    region = recipe.region.ifEmpty { Regions.NUSANTARA },
+    difficulty = recipe.difficulty,
+    spiciness = recipe.spiciness,
+    mealTime = recipe.mealTime,
+    technique = recipe.technique,
+    isVegetarian = recipe.isVegetarian,
     ingredients = ingredients.map { it.toDomain() }.sortedBy { it.ingredient.isStaple },
     steps = steps.sortedBy { it.stepOrder }.map { Step(it.stepOrder, it.instruction, it.timerSeconds) },
 )

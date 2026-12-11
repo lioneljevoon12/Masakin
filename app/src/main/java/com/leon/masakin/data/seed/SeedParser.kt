@@ -1,6 +1,11 @@
 package com.leon.masakin.data.seed
 
+import com.leon.masakin.domain.model.Difficulties
 import com.leon.masakin.domain.model.IngredientCategories
+import com.leon.masakin.domain.model.MealTimes
+import com.leon.masakin.domain.model.Regions
+import com.leon.masakin.domain.model.Spiciness
+import com.leon.masakin.domain.model.Techniques
 import com.leon.masakin.domain.model.Units
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -37,6 +42,19 @@ object SeedParser {
         seed.recipes.forEach { recipe ->
             if (!recipeNames.add(recipe.name)) fail("Resep '${recipe.name}' terdaftar ganda")
             if (recipe.servings < 1) fail("Resep '${recipe.name}': porsi harus minimal 1")
+            if (recipe.region !in Regions.ALL) fail("Resep '${recipe.name}': daerah '${recipe.region}' tidak dikenal")
+            if (recipe.difficulty !in Difficulties.ALL) {
+                fail("Resep '${recipe.name}': kesulitan '${recipe.difficulty}' tidak dikenal")
+            }
+            if (recipe.spiciness !in Spiciness.NONE..Spiciness.MAX) {
+                fail("Resep '${recipe.name}': tingkat pedas harus 0..${Spiciness.MAX}")
+            }
+            if (recipe.mealTime !in MealTimes.ALL) {
+                fail("Resep '${recipe.name}': waktu makan '${recipe.mealTime}' tidak dikenal")
+            }
+            if (recipe.technique !in Techniques.ALL) {
+                fail("Resep '${recipe.name}': teknik '${recipe.technique}' tidak dikenal")
+            }
             if (recipe.steps.isEmpty()) fail("Resep '${recipe.name}' tidak punya langkah")
             if (recipe.ingredients.isEmpty()) fail("Resep '${recipe.name}' tidak punya bahan")
             val used = HashSet<String>()

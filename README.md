@@ -6,7 +6,7 @@ Aplikasi resep masakan Indonesia untuk Android yang **offline-first**. Pembedany
 
 ## Fitur
 
-- **Resep:** 40 resep masakan Indonesia dalam 4 kategori (Nasi & Mie, Lauk, Sayur & Sup, Camilan), pencarian, filter kategori, dan favorit.
+- **Resep:** 40 resep masakan Indonesia dalam 4 kategori (Nasi & Mie, Lauk, Sayur & Sup, Camilan), pencarian, dan favorit. Tiap resep punya daerah asal, tingkat kesulitan, tingkat pedas, waktu makan, teknik masak, dan penanda vegetarian, yang bisa dipakai sebagai filter.
 - **Detail resep:** skala porsi 1–20, toggle satuan asli / metrik (sdm, sdt, cup menjadi g atau ml), dan penanda bahan yang ada atau kurang di kulkas.
 - **Kulkas:** input bahan dengan autocomplete. Resep yang cocok muncul otomatis dengan persentase kecocokan, diurutkan dari yang paling lengkap. Bahan dasar (air, garam, gula, minyak) tidak dihitung.
 - **Mode masak:** satu langkah per layar dengan teks besar, layar tetap menyala, beberapa timer paralel (maksimal 5), getar dan bunyi saat timer selesai.
@@ -60,11 +60,11 @@ Aturan yang dijaga:
 
 ## Skema database
 
-Room versi 1. Berkas skema ada di `app/schemas`.
+Room versi 2 (migrasi 1 ke 2 menambah atribut resep; atribut diisi dari seed tanpa menghapus data pengguna). Berkas skema ada di `app/schemas`.
 
 | Tabel | Isi |
 | --- | --- |
-| `recipes` | nama, deskripsi, kategori, porsi, waktu masak, favorit |
+| `recipes` | nama, deskripsi, kategori, porsi, waktu masak, favorit, daerah, kesulitan, tingkat pedas, waktu makan, teknik, vegetarian |
 | `ingredients` | master bahan: nama (lowercase, unik), kategori, penanda bahan dasar |
 | `recipe_ingredients` | relasi resep dan bahan: jumlah, satuan, catatan, bisa-diskala atau tidak |
 | `recipe_steps` | langkah memasak, dengan timer opsional per langkah |
@@ -99,7 +99,9 @@ Unit test ada di `app/src/test`, berfokus pada `domain/logic` dan validasi seed:
 - **Timer hanya berjalan saat aplikasi di layar.** Tidak ada notifikasi atau service latar belakang (di luar lingkup). Bila aplikasi ditutup atau mode masak ditinggalkan, timer berhenti.
 - Konversi sdm ke gram memakai tabel perkiraan untuk bahan umum. Bahan di luar tabel dikonversi ke ml.
 - Menekan "Tambah yang kurang ke belanja" lagi untuk resep yang sama mengganti baris lama dan menghapus status centangnya.
-- Tidak ada gambar resep. Kartu memakai emoji sesuai kategori agar aplikasi tetap ringan dan sepenuhnya offline.
+- Tidak ada foto resep. Kartu memakai gradien warna dan emoji sesuai kategori agar aplikasi tetap ringan dan sepenuhnya offline.
+- Penanda vegetarian dihitung dari daftar bahan (terasi, saus tiram, dan kaldu bubuk dianggap bukan vegetarian). Ini perkiraan, periksa label bahan jadi.
+- Sebagian besar resep berdaerah "Nusantara" karena merupakan masakan rumahan umum; resep khas daerah lain bisa ditambah lewat seed.
 - Dynamic color (Android 12+) tersedia di kode tetapi dimatikan secara default agar identitas warna terakota tetap konsisten.
 
 ## Screenshot

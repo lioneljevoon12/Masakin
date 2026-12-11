@@ -65,6 +65,8 @@ import com.leon.masakin.ui.components.EmptyState
 import com.leon.masakin.ui.components.FavoriteButton
 import com.leon.masakin.ui.components.InfoChip
 import com.leon.masakin.ui.components.ServingStepper
+import com.leon.masakin.ui.components.chilies
+import com.leon.masakin.ui.components.spicinessLabelRes
 import com.leon.masakin.ui.theme.categoryStyle
 import com.leon.masakin.util.appContainer
 
@@ -274,7 +276,18 @@ private fun Header(recipe: Recipe, modifier: Modifier) {
         ) {
             InfoChip(stringResource(R.string.cook_time_format, recipe.cookTimeMinutes), icon = Icons.Filled.Schedule)
             InfoChip(stringResource(R.string.servings_format, recipe.servings))
-            InfoChip(recipe.category)
+            InfoChip(recipe.region)
+            InfoChip(recipe.difficulty)
+            InfoChip(
+                if (recipe.spiciness > 0) {
+                    chilies(recipe.spiciness) + " " + stringResource(spicinessLabelRes(recipe.spiciness))
+                } else {
+                    stringResource(spicinessLabelRes(recipe.spiciness))
+                },
+            )
+            InfoChip(recipe.technique)
+            InfoChip(recipe.mealTime)
+            if (recipe.isVegetarian) InfoChip(stringResource(R.string.vegetarian_label))
         }
     }
 }

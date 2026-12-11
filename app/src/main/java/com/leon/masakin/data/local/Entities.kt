@@ -17,6 +17,13 @@ data class RecipeEntity(
     val servings: Int,
     val cookTimeMinutes: Int,
     @ColumnInfo(defaultValue = "0") val isFavorite: Boolean = false,
+    /** Kosong berarti atribut belum disinkronkan dari seed (setelah migrasi dari versi 1). */
+    @ColumnInfo(defaultValue = "''") val region: String = "",
+    @ColumnInfo(defaultValue = "'Mudah'") val difficulty: String = "Mudah",
+    @ColumnInfo(defaultValue = "0") val spiciness: Int = 0,
+    @ColumnInfo(defaultValue = "'Makan Utama'") val mealTime: String = "Makan Utama",
+    @ColumnInfo(defaultValue = "'Goreng'") val technique: String = "Goreng",
+    @ColumnInfo(defaultValue = "0") val isVegetarian: Boolean = false,
 )
 
 @Entity(

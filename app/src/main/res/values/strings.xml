@@ -113,4 +113,28 @@
     <!-- Beranda -->
     <string name="recipes_greeting">Mau masak apa hari ini?</string>
     <string name="recipes_greeting_sub">Pilih resep atau cek isi kulkasmu.</string>
+
+    <!-- Filter resep -->
+    <string name="filter_button">Filter</string>
+    <string name="filter_button_active_format">Filter, %1$d aktif</string>
+    <string name="filter_title">Filter resep</string>
+    <string name="filter_region">Daerah</string>
+    <string name="filter_difficulty">Tingkat kesulitan</string>
+    <string name="filter_meal_time">Waktu makan</string>
+    <string name="filter_technique">Teknik masak</string>
+    <string name="filter_spiciness">Maksimal tingkat pedas</string>
+    <string name="filter_spiciness_any">Semua</string>
+    <string name="filter_vegetarian">Hanya vegetarian</string>
+    <string name="filter_vegetarian_hint">Tanpa daging, ayam, ikan, dan seafood</string>
+    <string name="filter_reset">Atur ulang</string>
+    <string name="filter_show_format">Tampilkan %1$d resep</string>
+
+    <!-- Atribut resep -->
+    <string name="spiciness_0">Tidak pedas</string>
+    <string name="spiciness_1">Sedikit pedas</string>
+    <string name="spiciness_2">Pedas sedang</string>
+    <string name="spiciness_3">Sangat pedas</string>
+    <string name="emoji_chili">🌶️</string>
+    <string name="vegetarian_label">Vegetarian</string>
+    <string name="recipe_meta_format">%1$s · %2$s</string>
 </resources>

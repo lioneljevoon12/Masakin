@@ -1,6 +1,8 @@
 package com.leon.masakin.ui.screens.recipes
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,12 +19,19 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.Badge
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,6 +50,8 @@ import com.leon.masakin.util.appContainer
 fun RecipesScreen(onRecipeClick: (Long) -> Unit) {
     val viewModel: RecipesViewModel = viewModel(factory = RecipesViewModel.factory(LocalContext.current.appContainer))
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    var showFilter by rememberSaveable { mutableStateOf(false) }
+    val criteria = state.criteria
 
     Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
         Column(modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp)) {
@@ -52,29 +63,36 @@ fun RecipesScreen(onRecipeClick: (Long) -> Unit) {
                 modifier = Modifier.padding(top = 2.dp),
             )
         }
-        PillTextField(
-            value = state.query,
-            onValueChange = viewModel::onQueryChange,
-            placeholder = stringResource(R.string.search_recipes_hint),
+        Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
-            trailingIcon = if (state.query.isNotEmpty()) {
-                {
-                    IconButton(onClick = { viewModel.onQueryChange("") }) {
-                        Icon(Icons.Filled.Clear, contentDescription = stringResource(R.string.clear_search))
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            PillTextField(
+                value = criteria.query,
+                onValueChange = viewModel::onQueryChange,
+                placeholder = stringResource(R.string.search_recipes_hint),
+                modifier = Modifier.weight(1f),
+                trailingIcon = if (criteria.query.isNotEmpty()) {
+                    {
+                        IconButton(onClick = { viewModel.onQueryChange("") }) {
+                            Icon(Icons.Filled.Clear, contentDescription = stringResource(R.string.clear_search))
+                        }
                     }
-                }
-            } else {
-                null
-            },
-        )
+                } else {
+                    null
+                },
+            )
+            FilterButton(activeCount = criteria.advancedCount, onClick = { showFilter = true })
+        }
         LazyRow(
             contentPadding = PaddingValues(horizontal = 20.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             item {
                 FilterChip(
-                    selected = state.favoritesOnly,
-                    onClick = { viewModel.onFavoritesOnlyChange(!state.favoritesOnly) },
+                    selected = criteria.favoritesOnly,
+                    onClick = { viewModel.onFavoritesOnlyChange(!criteria.favoritesOnly) },
                     label = { Text(stringResource(R.string.filter_favorites)) },
                     leadingIcon = { Icon(Icons.Filled.Favorite, contentDescription = null) },
                     shape = MaterialTheme.shapes.extraLarge,
@@ -82,7 +100,7 @@ fun RecipesScreen(onRecipeClick: (Long) -> Unit) {
             }
             item {
                 FilterChip(
-                    selected = state.selectedCategory == null,
+                    selected = criteria.category == null,
                     onClick = { viewModel.onCategorySelected(null) },
                     label = { Text(stringResource(R.string.category_all)) },
                     shape = MaterialTheme.shapes.extraLarge,
@@ -90,7 +108,7 @@ fun RecipesScreen(onRecipeClick: (Long) -> Unit) {
             }
             items(state.categories) { category ->
                 FilterChip(
-                    selected = state.selectedCategory == category,
+                    selected = criteria.category == category,
                     onClick = { viewModel.onCategorySelected(category) },
                     label = { Text(category) },
                     shape = MaterialTheme.shapes.extraLarge,
@@ -104,10 +122,10 @@ fun RecipesScreen(onRecipeClick: (Long) -> Unit) {
             state.recipes.isEmpty() -> EmptyState(
                 emoji = stringResource(R.string.emoji_default),
                 title = stringResource(
-                    if (state.favoritesOnly) R.string.favorites_empty_title else R.string.recipes_empty_title,
+                    if (criteria.favoritesOnly) R.string.favorites_empty_title else R.string.recipes_empty_title,
                 ),
                 message = stringResource(
-                    if (state.favoritesOnly) R.string.favorites_empty_message else R.string.recipes_empty_message,
+                    if (criteria.favoritesOnly) R.string.favorites_empty_message else R.string.recipes_empty_message,
                 ),
             )
             else -> LazyVerticalGrid(
@@ -129,4 +147,38 @@ fun RecipesScreen(onRecipeClick: (Long) -> Unit) {
             }
         }
     }
+
+    if (showFilter) {
+        RecipeFilterSheet(
+            criteria = criteria,
+            availableRegions = state.availableRegions,
+            resultCount = state.recipes.size,
+            actions = RecipeFilterActions(
+                onToggleRegion = viewModel::onToggleRegion,
+                onToggleDifficulty = viewModel::onToggleDifficulty,
+                onToggleMealTime = viewModel::onToggleMealTime,
+                onToggleTechnique = viewModel::onToggleTechnique,
+                onMaxSpicinessChange = viewModel::onMaxSpicinessChange,
+                onVegetarianOnlyChange = viewModel::onVegetarianOnlyChange,
+                onReset = viewModel::onClearAdvanced,
+            ),
+            onDismiss = { showFilter = false },
+        )
+    }
 }
+
+/** Tombol pembuka lembar filter; lencana menunjukkan jumlah filter lanjutan yang aktif. */
+@Composable
+private fun FilterButton(activeCount: Int, onClick: () -> Unit) {
+    val label = if (activeCount > 0) {
+        stringResource(R.string.filter_button_active_format, activeCount)
+    } else {
+        stringResource(R.string.filter_button)
+    }
+    FilledTonalIconButton(onClick = onClick, modifier = Modifier.size(56.dp)) {
+        BadgedBox(badge = { if (activeCount > 0) Badge { Text(activeCount.toString()) } }) {
+            Icon(Icons.Filled.Tune, contentDescription = label)
+        }
+    }
+}
+

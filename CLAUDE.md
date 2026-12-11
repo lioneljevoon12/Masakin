@@ -15,7 +15,7 @@ Kotlin 2.2.21, AGP 8.13.2, Gradle 8.13, KSP 2.2.21-2.0.5, Jetpack Compose (BOM 2
 - Jangan pakai `java.time` (minSdk 24, tanpa desugaring).
 
 ## Struktur paket (`com.leon.masakin`)
-- `data/local` entity, DAO, `MasakinDatabase` (Room v1, `exportSchema = true`, skema di `app/schemas`), mapper
+- `data/local` entity, DAO, `MasakinDatabase` (Room v2, migrasi 1->2, `exportSchema = true`, skema di `app/schemas`), mapper
 - `data/seed` `SeedLoader` (tulis ke DB), `SeedParser` (parse + validasi, murni), model JSON; data di `assets/recipes_seed.json`
 - `data/repository` interface `RecipeRepository`/`PantryRepository`/`ShoppingRepository` + implementasi lokal berbasis Room (`Local...`)
 - `domain/model` model domain murni; `domain/logic` fungsi murni tanpa dependensi Android (pencocokan, skala porsi, konversi satuan, agregasi belanja, hitung sisa timer)
@@ -45,6 +45,9 @@ Commit lokal per milestone dengan Conventional Commits (`feat:`, `fix:`, `test:`
 
 ## Milestone
 M1 fondasi, M2 resep + detail (skala/konversi), M3 kulkas + pencocokan, M4 mode masak + timer, M5 belanja, M6 poles + README + APK. Build dan test harus hijau di akhir tiap milestone.
+
+## Perluasan lingkup yang disetujui pengguna (setelah M6)
+Pengguna meminta redesain UI modern dan fitur tambahan, jadi aturan "jangan menambah fitur di luar PRD" dan "hanya VIBRATE" berlaku sebagian. Rencana: M7 redesain UI (selesai), M8 atribut resep (daerah, kesulitan, pedas, waktu makan, teknik, vegetarian) + filter (selesai), M9 mode masak (toggle getar/bunyi, haptic per langkah, tombol volume, lambaian sensor jarak), M10 fitur pintar (rencana mingguan, saran pengganti bahan, filter kurang 1-2 bahan, "masak apa hari ini"), M11 eksperimen kamera (ML Kit apa adanya, izin CAMERA) dan perintah suara (RECORD_AUDIO) hanya setelah pengguna menyetujui izinnya. Fase 2 (online) tetap di luar lingkup. Foto resep: belum diputuskan (jangan memakai gambar Pinterest/Google; sumber harus berlisensi jelas).
 
 ## Keputusan yang sengaja menyimpang dari PRD
 - Dynamic color default mati (`dynamicColor = false` di `MasakinTheme`) supaya identitas terakota konsisten.

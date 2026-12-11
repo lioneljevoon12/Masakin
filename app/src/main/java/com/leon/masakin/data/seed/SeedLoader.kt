@@ -7,6 +7,7 @@ import com.leon.masakin.data.local.MasakinDatabase
 import com.leon.masakin.data.local.RecipeEntity
 import com.leon.masakin.data.local.RecipeIngredientEntity
 import com.leon.masakin.data.local.RecipeStepEntity
+import com.leon.masakin.domain.logic.DietCheck
 
 /** Memuat assets/recipes_seed.json ke database sekali saja, yaitu saat tabel resep masih kosong. */
 class SeedLoader(
@@ -14,13 +15,33 @@ class SeedLoader(
     private val db: MasakinDatabase,
 ) {
     suspend fun seedIfEmpty() {
-        if (db.recipeDao().count() > 0) return
+        val recipeDao = db.recipeDao()
+        val empty = recipeDao.count() == 0
+        if (!empty && recipeDao.countUnsynced() == 0) return
         val text = context.assets.open(ASSET_NAME).bufferedReader().use { it.readText() }
         val seed = SeedParser.parse(text)
         db.withTransaction {
             // Cek ulang di dalam transaksi agar aman bila dipanggil bersamaan.
-            if (db.recipeDao().count() > 0) return@withTransaction
-            insert(seed)
+            if (recipeDao.count() == 0) {
+                insert(seed)
+            } else if (recipeDao.countUnsynced() > 0) {
+                syncAttributes(seed)
+            }
+        }
+    }
+
+    /** Mengisi atribut resep yang sudah ada (setelah migrasi) berdasarkan nama resep di seed. */
+    private suspend fun syncAttributes(seed: SeedFile) {
+        seed.recipes.forEach { recipe ->
+            db.recipeDao().updateAttributes(
+                name = recipe.name,
+                region = recipe.region,
+                difficulty = recipe.difficulty,
+                spiciness = recipe.spiciness,
+                mealTime = recipe.mealTime,
+                technique = recipe.technique,
+                isVegetarian = DietCheck.isVegetarian(recipe.ingredients.map { it.name }),
+            )
         }
     }
 
@@ -41,6 +62,12 @@ class SeedLoader(
                     category = recipe.category,
                     servings = recipe.servings,
                     cookTimeMinutes = recipe.cookTimeMinutes,
+                    region = recipe.region,
+                    difficulty = recipe.difficulty,
+                    spiciness = recipe.spiciness,
+                    mealTime = recipe.mealTime,
+                    technique = recipe.technique,
+                    isVegetarian = DietCheck.isVegetarian(recipe.ingredients.map { it.name }),
                 ),
             )
             recipeDao.insertRecipeIngredients(

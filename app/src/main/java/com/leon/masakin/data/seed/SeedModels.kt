@@ -23,6 +23,11 @@ data class SeedRecipe(
     val description: String = "",
     val servings: Int,
     val cookTimeMinutes: Int,
+    val region: String,
+    val difficulty: String,
+    val spiciness: Int,
+    val mealTime: String,
+    val technique: String,
     val ingredients: List<SeedRecipeIngredient>,
     val steps: List<SeedStep>,
 )

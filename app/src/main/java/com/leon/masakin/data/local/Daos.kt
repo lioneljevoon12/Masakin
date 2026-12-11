@@ -23,6 +23,24 @@ interface RecipeDao {
     @Query("UPDATE recipes SET isFavorite = :favorite WHERE id = :id")
     suspend fun setFavorite(id: Long, favorite: Boolean)
 
+    /** Resep yang atributnya belum diisi dari seed (hasil migrasi dari versi 1). */
+    @Query("SELECT COUNT(*) FROM recipes WHERE region = ''")
+    suspend fun countUnsynced(): Int
+
+    @Query(
+        "UPDATE recipes SET region = :region, difficulty = :difficulty, spiciness = :spiciness, " +
+            "mealTime = :mealTime, technique = :technique, isVegetarian = :isVegetarian WHERE name = :name",
+    )
+    suspend fun updateAttributes(
+        name: String,
+        region: String,
+        difficulty: String,
+        spiciness: Int,
+        mealTime: String,
+        technique: String,
+        isVegetarian: Boolean,
+    )
+
     @Insert
     suspend fun insertRecipe(recipe: RecipeEntity): Long
 

@@ -7,9 +7,12 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.leon.masakin.AppContainer
 import com.leon.masakin.data.repository.PantryRepository
 import com.leon.masakin.data.repository.RecipeRepository
+import com.leon.masakin.domain.logic.RecipeCriteria
 import com.leon.masakin.domain.logic.RecipeFilter
 import com.leon.masakin.domain.logic.RecipeMatcher
+import com.leon.masakin.domain.logic.toggled
 import com.leon.masakin.domain.model.Recipe
+import com.leon.masakin.domain.model.Regions
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -20,10 +23,10 @@ import kotlinx.coroutines.launch
 
 data class RecipesUiState(
     val isLoading: Boolean = true,
-    val query: String = "",
+    val criteria: RecipeCriteria = RecipeCriteria(),
     val categories: List<String> = emptyList(),
-    val selectedCategory: String? = null,
-    val favoritesOnly: Boolean = false,
+    /** Daerah yang benar-benar dipakai resep, urut sesuai [Regions.ALL]. */
+    val availableRegions: List<String> = emptyList(),
     val recipes: List<Recipe> = emptyList(),
     /** id resep -> persentase cocok; kosong bila kulkas kosong. */
     val matchPercents: Map<Long, Int> = emptyMap(),
@@ -33,25 +36,21 @@ class RecipesViewModel(
     private val repository: RecipeRepository,
     pantryRepository: PantryRepository,
 ) : ViewModel() {
-    private val query = MutableStateFlow("")
-    private val selectedCategory = MutableStateFlow<String?>(null)
-    private val favoritesOnly = MutableStateFlow(false)
+    private val criteria = MutableStateFlow(RecipeCriteria())
 
     val uiState: StateFlow<RecipesUiState> = combine(
         repository.observeRecipes(),
         pantryRepository.observePantry(),
-        query,
-        selectedCategory,
-        favoritesOnly,
-    ) { all, pantry, q, category, favorites ->
+        criteria,
+    ) { all, pantry, current ->
         val pantryIds = pantry.map { it.id }.toSet()
+        val usedRegions = all.map { it.region }.toSet()
         RecipesUiState(
             isLoading = false,
-            query = q,
+            criteria = current,
             categories = RecipeFilter.categories(all),
-            selectedCategory = category,
-            favoritesOnly = favorites,
-            recipes = RecipeFilter.filter(all, q, category, favorites),
+            availableRegions = Regions.ALL.filter { it in usedRegions },
+            recipes = RecipeFilter.filter(all, current),
             matchPercents = if (pantryIds.isEmpty()) {
                 emptyMap()
             } else {
@@ -60,11 +59,25 @@ class RecipesViewModel(
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), RecipesUiState())
 
-    fun onQueryChange(value: String) = query.update { value }
+    fun onQueryChange(value: String) = criteria.update { it.copy(query = value) }
 
-    fun onCategorySelected(category: String?) = selectedCategory.update { category }
+    fun onCategorySelected(category: String?) = criteria.update { it.copy(category = category) }
 
-    fun onFavoritesOnlyChange(value: Boolean) = favoritesOnly.update { value }
+    fun onFavoritesOnlyChange(value: Boolean) = criteria.update { it.copy(favoritesOnly = value) }
+
+    fun onToggleRegion(value: String) = criteria.update { it.copy(regions = it.regions.toggled(value)) }
+
+    fun onToggleDifficulty(value: String) = criteria.update { it.copy(difficulties = it.difficulties.toggled(value)) }
+
+    fun onToggleMealTime(value: String) = criteria.update { it.copy(mealTimes = it.mealTimes.toggled(value)) }
+
+    fun onToggleTechnique(value: String) = criteria.update { it.copy(techniques = it.techniques.toggled(value)) }
+
+    fun onMaxSpicinessChange(value: Int?) = criteria.update { it.copy(maxSpiciness = value) }
+
+    fun onVegetarianOnlyChange(value: Boolean) = criteria.update { it.copy(vegetarianOnly = value) }
+
+    fun onClearAdvanced() = criteria.update { it.clearAdvanced() }
 
     fun onToggleFavorite(recipe: Recipe) {
         viewModelScope.launch { repository.setFavorite(recipe.id, !recipe.isFavorite) }

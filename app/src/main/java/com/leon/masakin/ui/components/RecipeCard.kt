@@ -70,6 +70,11 @@ fun RecipeCard(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
+            Text(
+                stringResource(R.string.recipe_meta_format, recipe.region, recipe.difficulty),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     Icons.Filled.Schedule,
@@ -81,8 +86,9 @@ fun RecipeCard(
                     stringResource(R.string.cook_time_format, recipe.cookTimeMinutes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 4.dp),
+                    modifier = Modifier.padding(start = 4.dp).weight(1f),
                 )
+                if (recipe.spiciness > 0) Text(chilies(recipe.spiciness), style = MaterialTheme.typography.bodySmall)
             }
         }
     }

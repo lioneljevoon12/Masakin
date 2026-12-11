@@ -13,6 +13,52 @@ object IngredientCategories {
     val ALL = listOf(VEGETABLE, PROTEIN, SPICE, CARB, DAIRY_EGG, OTHER)
 }
 
+/** Daerah asal masakan. "Nusantara" dipakai untuk masakan umum yang dikenal di mana-mana. */
+object Regions {
+    const val NUSANTARA = "Nusantara"
+    const val JAWA = "Jawa"
+    const val SUNDA = "Sunda"
+    const val BETAWI = "Betawi"
+    const val SUMATRA = "Sumatra"
+    const val SULAWESI = "Sulawesi"
+    const val BALI = "Bali"
+    const val KALIMANTAN = "Kalimantan"
+
+    val ALL = listOf(NUSANTARA, JAWA, SUNDA, BETAWI, SUMATRA, SULAWESI, BALI, KALIMANTAN)
+}
+
+object Difficulties {
+    const val EASY = "Mudah"
+    const val MEDIUM = "Sedang"
+    const val HARD = "Sulit"
+
+    val ALL = listOf(EASY, MEDIUM, HARD)
+}
+
+object MealTimes {
+    const val BREAKFAST = "Sarapan"
+    const val MAIN = "Makan Utama"
+    const val SNACK = "Camilan"
+
+    val ALL = listOf(BREAKFAST, MAIN, SNACK)
+}
+
+object Techniques {
+    const val FRY = "Goreng"
+    const val SAUTE = "Tumis"
+    const val BOIL = "Rebus"
+    const val STEAM = "Kukus"
+    const val PAN_BAKE = "Panggang"
+
+    val ALL = listOf(FRY, SAUTE, BOIL, STEAM, PAN_BAKE)
+}
+
+/** Tingkat pedas 0 (tidak pedas) sampai 3 (sangat pedas). */
+object Spiciness {
+    const val NONE = 0
+    const val MAX = 3
+}
+
 /** Satuan takaran yang dikenal aplikasi. */
 object Units {
     const val G = "g"
@@ -67,6 +113,14 @@ data class Recipe(
     val isFavorite: Boolean,
     val ingredients: List<RecipeIngredient>,
     val steps: List<Step>,
+    val region: String = Regions.NUSANTARA,
+    val difficulty: String = Difficulties.EASY,
+    /** 0..[Spiciness.MAX] */
+    val spiciness: Int = Spiciness.NONE,
+    val mealTime: String = MealTimes.MAIN,
+    val technique: String = Techniques.FRY,
+    /** Tanpa daging, unggas, ikan, dan seafood. Telur dan susu masih termasuk. */
+    val isVegetarian: Boolean = false,
 )
 
 /** Hasil pencocokan satu resep dengan isi kulkas. Bahan staple tidak dihitung. */
