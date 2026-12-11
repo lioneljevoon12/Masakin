@@ -21,9 +21,11 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.ListItem
@@ -51,7 +53,7 @@ import com.leon.masakin.util.appContainer
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PantryScreen(onRecipeClick: (Long) -> Unit) {
+fun PantryScreen(onRecipeClick: (Long) -> Unit, onScan: () -> Unit) {
     val viewModel: PantryViewModel = viewModel(factory = PantryViewModel.factory(LocalContext.current.appContainer))
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -72,6 +74,9 @@ fun PantryScreen(onRecipeClick: (Long) -> Unit) {
                     style = MaterialTheme.typography.headlineMedium,
                     modifier = Modifier.weight(1f),
                 )
+                IconButton(onClick = onScan) {
+                    Icon(Icons.Filled.PhotoCamera, contentDescription = stringResource(R.string.pantry_scan))
+                }
                 if (state.pantry.isNotEmpty()) {
                     TextButton(onClick = viewModel::onClear) { Text(stringResource(R.string.pantry_clear)) }
                 }

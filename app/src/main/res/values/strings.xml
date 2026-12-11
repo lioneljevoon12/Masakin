@@ -164,4 +164,20 @@
     <string name="planner_search_hint">Cari resep untuk dimasak</string>
     <string name="planner_subtitle">Pilih resep yang mau dimasak. Bahan yang kurang digabung jadi satu daftar belanja.</string>
     <string name="planner_save_format">Simpan rencana (%1$d resep)</string>
+
+    <!-- Pindai bahan (eksperimental) -->
+    <string name="pantry_scan">Pindai bahan (eksperimental)</string>
+    <string name="scan_experimental">Eksperimental</string>
+    <string name="scan_permission_title">Butuh izin kamera</string>
+    <string name="scan_permission_message">Foto diproses di perangkatmu dan tidak disimpan atau dikirim ke mana pun.</string>
+    <string name="scan_permission_button">Izinkan kamera</string>
+    <string name="scan_capture">Ambil foto</string>
+    <string name="scan_analyzing">Mengenali bahan…</string>
+    <string name="scan_result_title">Bahan yang terdeteksi</string>
+    <string name="scan_result_empty">Belum ada bahan yang dikenali. Coba foto satu bahan lebih dekat dengan cahaya cukup, atau tambahkan lewat kolom input.</string>
+    <string name="scan_labels_format">Terlihat: %1$s</string>
+    <string name="scan_add_format">Tambahkan %1$d ke kulkas</string>
+    <string name="scan_retake">Foto ulang</string>
+    <string name="scan_failed">Gagal mengenali foto. Coba lagi.</string>
+    <string name="scan_camera_error">Kamera tidak bisa dibuka</string>
 </resources>

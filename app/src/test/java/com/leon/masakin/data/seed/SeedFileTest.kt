@@ -1,6 +1,7 @@
 package com.leon.masakin.data.seed
 
 import com.leon.masakin.domain.logic.DietCheck
+import com.leon.masakin.domain.logic.LabelMapper
 import com.leon.masakin.domain.logic.SubstitutionSuggester
 import com.leon.masakin.domain.model.Difficulties
 import com.leon.masakin.domain.model.IngredientCategories
@@ -169,5 +170,11 @@ class SeedFileTest {
             assertTrue("'$name' tidak ada di master", name in master)
             options.forEach { assertTrue("pengganti '$it' untuk '$name' tidak ada di master", it in master) }
         }
+    }
+
+    @Test
+    fun `semua tujuan pemetaan label kamera ada di master ingredients`() {
+        val master = seed.ingredients.map { it.name }.toSet()
+        LabelMapper.targetNames.forEach { assertTrue("'$it' tidak ada di master", it in master) }
     }
 }

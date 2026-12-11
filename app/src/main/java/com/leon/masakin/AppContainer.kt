@@ -2,6 +2,8 @@ package com.leon.masakin
 
 import android.content.Context
 import com.leon.masakin.data.local.MasakinDatabase
+import com.leon.masakin.data.ml.LabelRecognizer
+import com.leon.masakin.data.ml.MlKitLabelRecognizer
 import com.leon.masakin.data.repository.LocalRecipeRepository
 import com.leon.masakin.data.repository.LocalPantryRepository
 import com.leon.masakin.data.repository.LocalSettingsRepository
@@ -28,6 +30,7 @@ class AppContainer(context: Context) {
     val pantryRepository: PantryRepository = LocalPantryRepository(database)
     val shoppingRepository: ShoppingRepository = LocalShoppingRepository(database)
     val settingsRepository: SettingsRepository = LocalSettingsRepository(context)
+    val labelRecognizer: LabelRecognizer = MlKitLabelRecognizer()
 
     /** Menyalurkan tombol volume fisik ke layar masak. */
     val volumeKeys = VolumeKeyDispatcher()
