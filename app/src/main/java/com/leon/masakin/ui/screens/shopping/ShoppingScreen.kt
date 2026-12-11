@@ -148,13 +148,13 @@ private fun ShoppingContent(
             list.toBuy.forEach { group ->
                 item(key = "header-${group.category}") { SectionHeader(group.category) }
                 items(group.lines, key = { "buy-${it.itemIds.first()}" }) { line ->
-                    ShoppingRow(line, onToggle, onDelete)
+                    ShoppingRow(line, onToggle, onDelete, Modifier.animateItem())
                 }
             }
             if (list.bought.isNotEmpty()) {
                 item(key = "header-bought") { SectionHeader(stringResource(R.string.shopping_bought_title)) }
                 items(list.bought, key = { "bought-${it.itemIds.first()}" }) { line ->
-                    ShoppingRow(line, onToggle, onDelete)
+                    ShoppingRow(line, onToggle, onDelete, Modifier.animateItem())
                 }
             }
             item(key = "actions") {
@@ -187,9 +187,14 @@ private fun SectionHeader(title: String) {
 }
 
 @Composable
-private fun ShoppingRow(line: ShoppingLine, onToggle: (ShoppingLine) -> Unit, onDelete: (ShoppingLine) -> Unit) {
+private fun ShoppingRow(
+    line: ShoppingLine,
+    onToggle: (ShoppingLine) -> Unit,
+    onDelete: (ShoppingLine) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val name = line.ingredient.name
-    Column {
+    Column(modifier) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

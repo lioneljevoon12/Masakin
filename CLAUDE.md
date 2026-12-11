@@ -45,3 +45,9 @@ Commit lokal per milestone dengan Conventional Commits (`feat:`, `fix:`, `test:`
 
 ## Milestone
 M1 fondasi, M2 resep + detail (skala/konversi), M3 kulkas + pencocokan, M4 mode masak + timer, M5 belanja, M6 poles + README + APK. Build dan test harus hijau di akhir tiap milestone.
+
+## Keputusan yang sengaja menyimpang dari PRD
+- Dynamic color default mati (`dynamicColor = false` di `MasakinTheme`) supaya identitas terakota konsisten.
+- Badge "0% cocok" disembunyikan, dan penanda ada/kurang pada bahan hanya tampil bila kulkas berisi.
+- Belanja: baris mentah per resep disimpan di `shopping_items`, digabung saat dibaca oleh `ShoppingAggregator`. Menambah ulang resep yang sama menimpa barisnya.
+- APK debug disalin ke `release/` (diabaikan git) untuk dibagikan.

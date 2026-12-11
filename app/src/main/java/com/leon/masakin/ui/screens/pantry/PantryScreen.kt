@@ -131,7 +131,11 @@ fun PantryScreen(onRecipeClick: (Long) -> Unit) {
                 }
             } else {
                 items(state.matches, key = { it.recipe.id }) { result ->
-                    MatchCard(result = result, onClick = { onRecipeClick(result.recipe.id) })
+                    MatchCard(
+                        result = result,
+                        onClick = { onRecipeClick(result.recipe.id) },
+                        modifier = Modifier.animateItem(),
+                    )
                 }
             }
         } else if (state.suggestions.isEmpty() && !state.canCreate) {

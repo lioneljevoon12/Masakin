@@ -107,6 +107,7 @@ fun RecipesScreen(onRecipeClick: (Long) -> Unit) {
                         onClick = { onRecipeClick(recipe.id) },
                         onToggleFavorite = { viewModel.onToggleFavorite(recipe) },
                         matchPercent = state.matchPercents[recipe.id],
+                        modifier = Modifier.animateItem(),
                     )
                 }
             }

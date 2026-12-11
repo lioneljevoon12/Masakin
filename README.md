@@ -1,60 +1,126 @@
 # Masakin
 
-Aplikasi resep masakan **offline-first** untuk Android yang membantu kamu memasak dari bahan yang sudah ada di kulkas. Dibuat sepenuhnya dengan **Kotlin native** dan Jetpack Compose.
+Aplikasi resep masakan Indonesia untuk Android yang **offline-first**. Pembedanya: kamu memasukkan bahan yang ada di kulkas, lalu Masakin merekomendasikan resep yang bisa dimasak, diurutkan dari bahan yang paling lengkap. Dibuat dengan **Kotlin native** dan Jetpack Compose sebagai proyek portofolio.
 
-> Status: dalam pengembangan
+> Fase 1 (dokumen ini): 100% offline, tanpa akun dan tanpa backend. Aplikasi hanya meminta izin `VIBRATE`, tidak ada izin `INTERNET`.
 
 ## Fitur
 
-- [ ] **Masak dari isi kulkas** — input bahan yang ada, resep diurutkan berdasarkan persentase bahan yang cocok
-- [ ] **Mode masak** — langkah per layar, layar tetap menyala, beberapa timer paralel
-- [ ] **Skala porsi & konversi satuan** — ubah jumlah porsi, takaran menyesuaikan otomatis
-- [ ] **Daftar belanja gabungan** — bahan dari beberapa resep digabung otomatis
-- [ ] **Offline-first** — semua fitur utama jalan tanpa internet
-- [ ] *(Opsional)* Scan bahan lewat kamera dengan ML Kit / TFLite
-- [ ] *(Opsional)* Sinkronisasi favorit dan menu mingguan saat online
+- **Resep:** 40 resep masakan Indonesia dalam 4 kategori (Nasi & Mie, Lauk, Sayur & Sup, Camilan), pencarian, filter kategori, dan favorit.
+- **Detail resep:** skala porsi 1–20, toggle satuan asli / metrik (sdm, sdt, cup menjadi g atau ml), dan penanda bahan yang ada atau kurang di kulkas.
+- **Kulkas:** input bahan dengan autocomplete. Resep yang cocok muncul otomatis dengan persentase kecocokan, diurutkan dari yang paling lengkap. Bahan dasar (air, garam, gula, minyak) tidak dihitung.
+- **Mode masak:** satu langkah per layar dengan teks besar, layar tetap menyala, beberapa timer paralel (maksimal 5), getar dan bunyi saat timer selesai.
+- **Belanja:** tombol "Tambah yang kurang ke belanja" di detail resep. Bahan dari beberapa resep digabung otomatis (1000 g + 500 g tampil "1,5 kg"), dikelompokkan per kategori bahan, bisa dicentang, dihapus, dan dibagikan sebagai teks.
+- **Tampilan:** Material 3, mode gelap, edge-to-edge, ikon launcher adaptive bertema dapur.
 
-## Tech Stack
+## Tech stack
 
 | Bagian | Teknologi |
 | --- | --- |
-| Bahasa | Kotlin |
-| UI | Jetpack Compose |
-| Database lokal | Room (SQLite) |
-| Code generation | KSP |
-| Min SDK | 26 (Android 8.0) |
+| Bahasa | Kotlin 2.2.21 |
+| UI | Jetpack Compose (BOM 2026.02.01) + Material 3 |
+| Navigasi | Navigation Compose 2.9.8 |
+| Database lokal | Room 2.8.5 (SQLite) + KSP |
+| Asinkron | Coroutines dan Flow |
+| Data awal | kotlinx.serialization (parsing seed JSON) |
+| Build | AGP 8.13.2, Gradle 8.13, version catalog |
+| SDK | minSdk 24, compileSdk dan targetSdk 36 |
 
-## Skema Database
+Tanpa Hilt atau Dagger: injeksi dependensi dilakukan manual lewat `AppContainer`.
 
-Lima tabel utama di Room:
+## Arsitektur
 
-- `recipes` — data resep (nama, porsi, waktu masak, favorit)
-- `ingredients` — master bahan (nama dinormalisasi lowercase)
-- `recipe_ingredients` — relasi resep dan bahan (jumlah, satuan, flag skala porsi)
-- `recipe_steps` — langkah memasak, dengan timer opsional per langkah
-- `pantry_items` — bahan yang sedang tersedia di kulkas pengguna
+Satu modul dengan pola MVVM dan aliran data satu arah:
 
-## Cara Menjalankan
+```
+Room  ->  Repository  ->  ViewModel (StateFlow<UiState>)  ->  Composable
+```
 
-1. Clone repo ini
+```
+com.leon.masakin
+├── data
+│   ├── local        entity, DAO, MasakinDatabase, mapper
+│   ├── seed         SeedLoader (tulis ke DB), SeedParser (parse + validasi, murni)
+│   └── repository   interface + implementasi lokal berbasis Room (Local...)
+├── domain
+│   ├── model        model domain murni
+│   └── logic        fungsi murni tanpa dependensi Android
+├── ui
+│   ├── theme, navigation, components
+│   └── screens      recipes, detail, pantry, cook, shopping
+└── util             helper kecil (getar/bunyi timer, akses container)
+```
+
+Aturan yang dijaga:
+
+- Logika bisnis hanya ada di `domain/logic` sebagai fungsi murni: pencocokan resep, skala porsi, konversi satuan, format takaran, agregasi belanja, dan hitungan sisa waktu timer. ViewModel tidak berisi rumus.
+- ViewModel bergantung pada interface repository, bukan implementasinya.
+- Semua akses database lewat repository, di luar main thread.
+- Semua teks UI ada di `strings.xml` (bahasa Indonesia).
+
+## Skema database
+
+Room versi 1. Berkas skema ada di `app/schemas`.
+
+| Tabel | Isi |
+| --- | --- |
+| `recipes` | nama, deskripsi, kategori, porsi, waktu masak, favorit |
+| `ingredients` | master bahan: nama (lowercase, unik), kategori, penanda bahan dasar |
+| `recipe_ingredients` | relasi resep dan bahan: jumlah, satuan, catatan, bisa-diskala atau tidak |
+| `recipe_steps` | langkah memasak, dengan timer opsional per langkah |
+| `pantry_items` | bahan yang ada di kulkas pengguna |
+| `shopping_items` | baris belanja mentah per resep. Penggabungan dilakukan saat dibaca, bukan disimpan |
+
+Data awal (40 resep dan 75 bahan) dibaca dari `assets/recipes_seed.json` pada peluncuran pertama, lalu divalidasi oleh `SeedParser`.
+
+## Cara menjalankan
+
+1. Clone repo
    ```bash
    git clone https://github.com/lioneljevoon12/Masakin.git
    ```
-2. Buka di Android Studio
-3. Sync Gradle, lalu Run di emulator atau perangkat fisik
+2. Buka di Android Studio, tunggu Gradle sync (build pertama lambat karena mengunduh dependensi).
+3. Jalankan di emulator atau perangkat fisik (Android 7.0 ke atas).
+
+Lewat terminal (Windows, PowerShell). `java` tidak ada di PATH, jadi pakai JDK bawaan Android Studio:
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+.\gradlew.bat testDebugUnitTest   # unit test
+.\gradlew.bat assembleDebug       # APK -> app/build/outputs/apk/debug/
+```
+
+## Pengujian
+
+Unit test ada di `app/src/test`, berfokus pada `domain/logic` dan validasi seed: skala porsi, konversi dan format satuan, filter, pencocokan resep, pencarian bahan, logika timer, agregasi belanja, dan satu berkas seed asli.
+
+## Keterbatasan yang diketahui
+
+- **Timer hanya berjalan saat aplikasi di layar.** Tidak ada notifikasi atau service latar belakang (di luar lingkup). Bila aplikasi ditutup atau mode masak ditinggalkan, timer berhenti.
+- Konversi sdm ke gram memakai tabel perkiraan untuk bahan umum. Bahan di luar tabel dikonversi ke ml.
+- Menekan "Tambah yang kurang ke belanja" lagi untuk resep yang sama mengganti baris lama dan menghapus status centangnya.
+- Tidak ada gambar resep. Kartu memakai emoji sesuai kategori agar aplikasi tetap ringan dan sepenuhnya offline.
+- Dynamic color (Android 12+) tersedia di kode tetapi dimatikan secara default agar identitas warna terakota tetap konsisten.
 
 ## Screenshot
 
-*Segera hadir.*
+*Letakkan screenshot di `docs/screenshots/` lalu tautkan di sini.*
 
 ## Roadmap
 
-1. Skema Room dan setup proyek ✅
-2. DAO, seed data resep, dan query pencocokan bahan
-3. UI Compose: daftar resep, detail, dan input bahan
-4. Mode masak dan timer
-5. Skala porsi dan daftar belanja
-6. Poles UI dan rilis APK
+**Fase 2: platform komunitas online** (belum dikerjakan):
+
+- Akun pengguna dan login
+- Upload dan berbagi resep sendiri
+- Forum dan komentar pada resep
+- Sinkronisasi favorit, kulkas, dan belanja antar perangkat
+
+**Ide lain:**
+
+- Menu mingguan
+- Scan bahan lewat kamera
+- Timer yang tetap berjalan di latar belakang dengan notifikasi
+- Dukungan beberapa bahasa dan layout tablet
 
 ## Penulis
 
