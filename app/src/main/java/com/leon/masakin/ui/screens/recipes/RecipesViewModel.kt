@@ -10,6 +10,7 @@ import com.leon.masakin.data.repository.RecipeRepository
 import com.leon.masakin.domain.logic.RecipeCriteria
 import com.leon.masakin.domain.logic.RecipeFilter
 import com.leon.masakin.domain.logic.RecipeMatcher
+import com.leon.masakin.domain.logic.RecipePicker
 import com.leon.masakin.domain.logic.toggled
 import com.leon.masakin.domain.model.Recipe
 import com.leon.masakin.domain.model.Regions
@@ -30,6 +31,7 @@ data class RecipesUiState(
     val recipes: List<Recipe> = emptyList(),
     /** id resep -> persentase cocok; kosong bila kulkas kosong. */
     val matchPercents: Map<Long, Int> = emptyMap(),
+    val pantryIds: Set<Long> = emptySet(),
 )
 
 class RecipesViewModel(
@@ -51,6 +53,7 @@ class RecipesViewModel(
             categories = RecipeFilter.categories(all),
             availableRegions = Regions.ALL.filter { it in usedRegions },
             recipes = RecipeFilter.filter(all, current),
+            pantryIds = pantryIds,
             matchPercents = if (pantryIds.isEmpty()) {
                 emptyMap()
             } else {
@@ -78,6 +81,12 @@ class RecipesViewModel(
     fun onVegetarianOnlyChange(value: Boolean) = criteria.update { it.copy(vegetarianOnly = value) }
 
     fun onClearAdvanced() = criteria.update { it.clearAdvanced() }
+
+    /** Id resep pilihan "Masak apa hari ini?" dari hasil filter yang sedang tampil; null bila daftar kosong. */
+    fun pickRandomRecipeId(): Long? {
+        val state = uiState.value
+        return RecipePicker.pick(state.recipes, state.pantryIds)?.id
+    }
 
     fun onToggleFavorite(recipe: Recipe) {
         viewModelScope.launch { repository.setFavorite(recipe.id, !recipe.isFavorite) }

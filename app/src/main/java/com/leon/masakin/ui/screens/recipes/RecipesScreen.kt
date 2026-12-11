@@ -16,11 +16,13 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Badge
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.FilterChip
@@ -89,6 +91,14 @@ fun RecipesScreen(onRecipeClick: (Long) -> Unit) {
             contentPadding = PaddingValues(horizontal = 20.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            item {
+                AssistChip(
+                    onClick = { viewModel.pickRandomRecipeId()?.let(onRecipeClick) },
+                    label = { Text(stringResource(R.string.recipes_random)) },
+                    leadingIcon = { Icon(Icons.Filled.Casino, contentDescription = null) },
+                    shape = MaterialTheme.shapes.extraLarge,
+                )
+            }
             item {
                 FilterChip(
                     selected = criteria.favoritesOnly,

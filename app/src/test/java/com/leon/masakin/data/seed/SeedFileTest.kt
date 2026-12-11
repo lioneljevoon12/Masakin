@@ -1,6 +1,7 @@
 package com.leon.masakin.data.seed
 
 import com.leon.masakin.domain.logic.DietCheck
+import com.leon.masakin.domain.logic.SubstitutionSuggester
 import com.leon.masakin.domain.model.Difficulties
 import com.leon.masakin.domain.model.IngredientCategories
 import com.leon.masakin.domain.model.MealTimes
@@ -158,6 +159,15 @@ class SeedFileTest {
             fail("seharusnya gagal")
         } catch (e: SeedException) {
             assertTrue(e.message!!.contains("pedas"))
+        }
+    }
+
+    @Test
+    fun `semua bahan dan pengganti di tabel saran ada di master ingredients`() {
+        val master = seed.ingredients.map { it.name }.toSet()
+        SubstitutionSuggester.all.forEach { (name, options) ->
+            assertTrue("'$name' tidak ada di master", name in master)
+            options.forEach { assertTrue("pengganti '$it' untuk '$name' tidak ada di master", it in master) }
         }
     }
 }

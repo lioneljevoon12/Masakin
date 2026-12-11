@@ -43,6 +43,9 @@ data class RecipeCriteria(
 /** Menambah [value] ke himpunan bila belum ada, menghapusnya bila sudah ada. */
 fun Set<String>.toggled(value: String): Set<String> = if (value in this) this - value else this + value
 
+/** Versi untuk himpunan id. */
+fun Set<Long>.toggledId(value: Long): Set<Long> = if (value in this) this - value else this + value
+
 /** Pencarian nama (case-insensitive), filter kategori, favorit, dan atribut resep. */
 object RecipeFilter {
     fun categories(recipes: List<Recipe>): List<String> =

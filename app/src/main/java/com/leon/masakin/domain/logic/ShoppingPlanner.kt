@@ -13,4 +13,11 @@ object ShoppingPlanner {
         recipe.ingredients
             .filter { !it.ingredient.isStaple && it.ingredient.id !in pantryIds }
             .map { ShoppingEntry(it.ingredient.id, PortionScaler.scale(it, recipe.servings, servings)) }
+
+    /**
+     * Rencana belanja untuk beberapa resep sekaligus (porsi asli tiap resep). Kuncinya id resep;
+     * resep yang semua bahannya sudah ada tetap muncul dengan daftar kosong agar barisnya lama bisa dibersihkan.
+     */
+    fun planEntries(recipes: List<Recipe>, pantryIds: Set<Long>): Map<Long, List<ShoppingEntry>> =
+        recipes.associate { it.id to missingEntries(it, it.servings, pantryIds) }
 }

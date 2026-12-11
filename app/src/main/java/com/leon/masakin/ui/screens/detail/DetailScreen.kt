@@ -373,8 +373,26 @@ private fun IngredientRow(line: IngredientLine, showStatus: Boolean) {
             }
             // Bahan dasar selalu diberi penanda halus; ada/kurang hanya saat kulkas berisi.
             if (showStatus || line.status == IngredientStatus.Staple) StatusMarker(line.status)
+            SubstituteHint(line)
         }
     }
+}
+
+/** Saran pengganti untuk bahan yang kurang; yang sudah ada di kulkas didahulukan dan diberi warna tegas. */
+@Composable
+private fun SubstituteHint(line: IngredientLine) {
+    if (line.substitutes.isEmpty()) return
+    val fromPantry = line.substitutesInPantry
+    Text(
+        text = if (fromPantry.isNotEmpty()) {
+            stringResource(R.string.ingredient_substitute_pantry, fromPantry.joinToString(" / "))
+        } else {
+            stringResource(R.string.ingredient_substitute, line.substitutes.joinToString(" / "))
+        },
+        style = MaterialTheme.typography.bodySmall,
+        color = if (fromPantry.isNotEmpty()) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 2.dp),
+    )
 }
 
 /** Penanda ada di kulkas / kurang; bahan dasar diberi penanda halus. */

@@ -38,6 +38,7 @@ import com.leon.masakin.ui.screens.cook.CookScreen
 import com.leon.masakin.ui.screens.detail.DetailScreen
 import com.leon.masakin.ui.screens.pantry.PantryScreen
 import com.leon.masakin.ui.screens.recipes.RecipesScreen
+import com.leon.masakin.ui.screens.planner.PlannerScreen
 import com.leon.masakin.ui.screens.shopping.ShoppingScreen
 import com.leon.masakin.util.appContainer
 
@@ -100,7 +101,10 @@ fun MasakinNavHost() {
             composable(Routes.PANTRY) {
                 PantryScreen(onRecipeClick = { navController.navigate(Routes.detail(it)) })
             }
-            composable(Routes.SHOPPING) { ShoppingScreen() }
+            composable(Routes.SHOPPING) {
+                ShoppingScreen(onOpenPlanner = { navController.navigate(Routes.PLANNER) })
+            }
+            composable(Routes.PLANNER) { PlannerScreen(onBack = { navController.popBackStack() }) }
             composable(
                 route = Routes.DETAIL,
                 arguments = listOf(navArgument(Routes.DETAIL_ARG) { type = NavType.LongType }),

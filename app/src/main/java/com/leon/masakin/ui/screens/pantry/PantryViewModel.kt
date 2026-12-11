@@ -28,6 +28,8 @@ data class PantryUiState(
     val newName: String = "",
     val pantry: List<Ingredient> = emptyList(),
     val matches: List<MatchResult> = emptyList(),
+    /** Batas jumlah bahan kurang pada daftar resep; null berarti semua. */
+    val maxMissing: Int? = null,
 )
 
 class PantryViewModel(
@@ -35,13 +37,15 @@ class PantryViewModel(
     recipeRepository: RecipeRepository,
 ) : ViewModel() {
     private val query = MutableStateFlow("")
+    private val maxMissing = MutableStateFlow<Int?>(null)
 
     val uiState: StateFlow<PantryUiState> = combine(
         pantryRepository.observePantry(),
         pantryRepository.observeAllIngredients(),
         recipeRepository.observeRecipes(),
         query,
-    ) { pantry, master, recipes, q ->
+        maxMissing,
+    ) { pantry, master, recipes, q, limit ->
         val ids = pantry.map { it.id }.toSet()
         val suggestions = IngredientSearch.suggestions(master, q, ids)
         PantryUiState(
@@ -51,11 +55,14 @@ class PantryViewModel(
             canCreate = suggestions.isEmpty() && IngredientSearch.canCreate(master, q),
             newName = IngredientSearch.normalize(q),
             pantry = pantry,
-            matches = RecipeMatcher.rank(recipes, ids),
+            matches = RecipeMatcher.filterByMissing(RecipeMatcher.rank(recipes, ids), limit),
+            maxMissing = limit,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PantryUiState())
 
     fun onQueryChange(value: String) = query.update { value }
+
+    fun onMaxMissingChange(value: Int?) = maxMissing.update { value }
 
     fun onAdd(ingredient: Ingredient) {
         query.update { "" }

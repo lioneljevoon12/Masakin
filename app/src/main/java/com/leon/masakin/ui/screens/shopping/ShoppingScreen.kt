@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
@@ -56,7 +57,7 @@ import com.leon.masakin.ui.theme.MasakinTheme
 import com.leon.masakin.util.appContainer
 
 @Composable
-fun ShoppingScreen() {
+fun ShoppingScreen(onOpenPlanner: () -> Unit) {
     val context = LocalContext.current
     val viewModel: ShoppingViewModel = viewModel(factory = ShoppingViewModel.factory(context.appContainer))
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -76,6 +77,7 @@ fun ShoppingScreen() {
         onDelete = viewModel::onDelete,
         onClearBought = viewModel::onClearBought,
         onClearAll = { confirmClearAll = true },
+        onOpenPlanner = onOpenPlanner,
         onShare = {
             val send = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
@@ -112,6 +114,7 @@ private fun ShoppingContent(
     onDelete: (ShoppingLine) -> Unit,
     onClearBought: () -> Unit,
     onClearAll: () -> Unit,
+    onOpenPlanner: () -> Unit,
     onShare: () -> Unit,
 ) {
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
@@ -124,6 +127,10 @@ private fun ShoppingContent(
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.weight(1f),
             )
+            TextButton(onClick = onOpenPlanner) {
+                Icon(Icons.Filled.DateRange, contentDescription = null)
+                Text(stringResource(R.string.planner_open), modifier = Modifier.padding(start = 8.dp))
+            }
             if (list.toBuy.isNotEmpty()) {
                 TextButton(onClick = onShare) {
                     Icon(Icons.Filled.Share, contentDescription = null)
@@ -259,6 +266,7 @@ private fun ShoppingContentPreview() {
             onDelete = {},
             onClearBought = {},
             onClearAll = {},
+            onOpenPlanner = {},
             onShare = {},
         )
     }

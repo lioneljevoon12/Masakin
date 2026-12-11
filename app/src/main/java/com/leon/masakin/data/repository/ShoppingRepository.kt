@@ -11,6 +11,12 @@ interface ShoppingRepository {
     /** Mengganti seluruh baris milik [recipeId] dengan [entries], jadi menekan tombol dua kali tidak menumpuk. */
     suspend fun replaceForRecipe(recipeId: Long, entries: List<ShoppingEntry>)
 
+    /**
+     * Menerapkan rencana belanja beberapa resep dalam satu transaksi: baris tiap resep di [plan] diganti,
+     * dan baris resep di [removedRecipeIds] dihapus.
+     */
+    suspend fun applyPlan(plan: Map<Long, List<ShoppingEntry>>, removedRecipeIds: Set<Long>)
+
     suspend fun setChecked(itemIds: List<Long>, checked: Boolean)
 
     suspend fun remove(itemIds: List<Long>)

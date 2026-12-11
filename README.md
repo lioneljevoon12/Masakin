@@ -10,7 +10,8 @@ Aplikasi resep masakan Indonesia untuk Android yang **offline-first**. Pembedany
 - **Detail resep:** skala porsi 1–20, toggle satuan asli / metrik (sdm, sdt, cup menjadi g atau ml), dan penanda bahan yang ada atau kurang di kulkas.
 - **Kulkas:** input bahan dengan autocomplete. Resep yang cocok muncul otomatis dengan persentase kecocokan, diurutkan dari yang paling lengkap. Bahan dasar (air, garam, gula, minyak) tidak dihitung.
 - **Mode masak:** satu langkah per layar dengan teks besar, layar tetap menyala, beberapa timer paralel (maksimal 5), getar dan bunyi saat timer selesai. Pengaturan di layar masak: getar, bunyi, tombol volume untuk pindah langkah (bawah = berikutnya, atas = sebelumnya), dan lambaian tangan di atas sensor jarak untuk lanjut. Getar singkat tiap pindah langkah.
-- **Belanja:** tombol "Tambah yang kurang ke belanja" di detail resep. Bahan dari beberapa resep digabung otomatis (1000 g + 500 g tampil "1,5 kg"), dikelompokkan per kategori bahan, bisa dicentang, dihapus, dan dibagikan sebagai teks.
+- **Belanja:** tombol "Tambah yang kurang ke belanja" di detail resep. Bahan dari beberapa resep digabung otomatis (1000 g + 500 g tampil "1,5 kg"), dikelompokkan per kategori bahan, bisa dicentang, dihapus, dan dibagikan sebagai teks. Rencana belanja: pilih beberapa resep sekaligus, semua bahan kurangnya digabung jadi satu daftar.
+- **Fitur pintar:** tombol "Acak resep" (memilih dari resep yang paling lengkap bahannya), saran pengganti bahan yang kurang (yang ada di kulkas didahulukan), dan penyaring hasil kulkas "siap masak / maks. 1 atau 2 kurang".
 - **Tampilan:** Material 3, mode gelap, edge-to-edge, ikon launcher adaptive bertema dapur.
 
 ## Tech stack

@@ -38,6 +38,26 @@ class LocalShoppingRepository(
         }
     }
 
+    override suspend fun applyPlan(plan: Map<Long, List<ShoppingEntry>>, removedRecipeIds: Set<Long>) =
+        withContext(io) {
+            db.withTransaction {
+                removedRecipeIds.forEach { dao.deleteByRecipe(it) }
+                plan.forEach { (recipeId, entries) ->
+                    dao.deleteByRecipe(recipeId)
+                    dao.insertAll(
+                        entries.map {
+                            ShoppingItemEntity(
+                                ingredientId = it.ingredientId,
+                                recipeId = recipeId,
+                                amount = it.quantity.amount,
+                                unit = it.quantity.unit,
+                            )
+                        },
+                    )
+                }
+            }
+        }
+
     override suspend fun setChecked(itemIds: List<Long>, checked: Boolean) = withContext(io) {
         dao.setChecked(itemIds, checked)
     }

@@ -92,7 +92,7 @@
     <!-- Belanja -->
     <string name="shopping_title">Belanja</string>
     <string name="shopping_empty_title">Daftar belanja kosong</string>
-    <string name="shopping_empty_message">Buka resep lalu ketuk “Tambah yang kurang ke belanja”.</string>
+    <string name="shopping_empty_message">Buka resep lalu ketuk “Tambah yang kurang ke belanja”, atau susun rencana untuk beberapa resep lewat tombol Rencana.</string>
     <string name="emoji_shopping">🛒</string>
     <string name="shopping_bought_title">Sudah dibeli</string>
     <string name="shopping_clear_bought">Hapus yang sudah dibeli</string>
@@ -149,4 +149,19 @@
     <string name="cook_settings_wave">Lambaikan tangan untuk lanjut</string>
     <string name="cook_settings_wave_hint">Lambaikan tangan di atas sensor layar untuk ke langkah berikutnya</string>
     <string name="cook_settings_wave_unavailable">Perangkat ini tidak punya sensor jarak</string>
+
+    <!-- Fitur pintar -->
+    <string name="recipes_random">Acak resep</string>
+    <string name="pantry_filter_all">Semua</string>
+    <string name="pantry_filter_ready">Siap masak</string>
+    <string name="pantry_filter_missing_format">Maks. %1$d kurang</string>
+    <string name="ingredient_substitute">Bisa diganti %1$s</string>
+    <string name="ingredient_substitute_pantry">Ganti dengan %1$s dari kulkasmu</string>
+
+    <!-- Rencana belanja -->
+    <string name="planner_title">Rencana belanja</string>
+    <string name="planner_open">Rencana</string>
+    <string name="planner_search_hint">Cari resep untuk dimasak</string>
+    <string name="planner_subtitle">Pilih resep yang mau dimasak. Bahan yang kurang digabung jadi satu daftar belanja.</string>
+    <string name="planner_save_format">Simpan rencana (%1$d resep)</string>
 </resources>

@@ -11,6 +11,7 @@ import com.leon.masakin.data.repository.ShoppingRepository
 import com.leon.masakin.domain.logic.IngredientDisplay
 import com.leon.masakin.domain.logic.PortionScaler
 import com.leon.masakin.domain.logic.RecipeMatcher
+import com.leon.masakin.domain.logic.SubstitutionSuggester
 import com.leon.masakin.domain.logic.ShoppingPlanner
 import com.leon.masakin.domain.model.Recipe
 import kotlinx.coroutines.channels.Channel
@@ -33,6 +34,10 @@ data class IngredientLine(
     val quantity: String,
     val note: String,
     val status: IngredientStatus,
+    /** Saran pengganti bila bahan ini kurang; kosong bila tidak ada saran. */
+    val substitutes: List<String> = emptyList(),
+    /** Bagian dari [substitutes] yang sudah ada di kulkas. */
+    val substitutesInPantry: List<String> = emptyList(),
 )
 
 data class DetailUiState(
@@ -76,6 +81,7 @@ class DetailViewModel(
             val servings = PortionScaler.clampServings(chosen ?: recipe.servings)
             val match = RecipeMatcher.match(recipe, pantry.map { it.id }.toSet())
             val matchedIds = match.matchedIngredients.map { it.id }.toSet()
+            val pantryNames = pantry.map { it.name }.toSet()
             DetailUiState(
                 isLoading = false,
                 recipe = recipe,
@@ -83,15 +89,24 @@ class DetailViewModel(
                 useMetric = metric,
                 showPantryStatus = pantry.isNotEmpty(),
                 ingredientLines = recipe.ingredients.map { item ->
+                    val status = when {
+                        item.ingredient.isStaple -> IngredientStatus.Staple
+                        item.ingredient.id in matchedIds -> IngredientStatus.InPantry
+                        else -> IngredientStatus.Missing
+                    }
+                    // Saran pengganti hanya berguna bila kulkas berisi (kalau kosong, semua bahan "kurang").
+                    val substitution = if (status == IngredientStatus.Missing && pantry.isNotEmpty()) {
+                        SubstitutionSuggester.suggest(item.ingredient.name, pantryNames)
+                    } else {
+                        null
+                    }
                     IngredientLine(
                         name = item.ingredient.name,
                         quantity = IngredientDisplay.quantityText(item, recipe.servings, servings, metric),
                         note = item.note,
-                        status = when {
-                            item.ingredient.isStaple -> IngredientStatus.Staple
-                            item.ingredient.id in matchedIds -> IngredientStatus.InPantry
-                            else -> IngredientStatus.Missing
-                        },
+                        status = status,
+                        substitutes = substitution?.options.orEmpty(),
+                        substitutesInPantry = substitution?.inPantry.orEmpty(),
                     )
                 },
             )

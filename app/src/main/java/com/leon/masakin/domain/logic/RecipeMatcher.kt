@@ -25,4 +25,8 @@ object RecipeMatcher {
                     .thenBy { it.recipe.cookTimeMinutes }
                     .thenBy { it.recipe.name },
             )
+
+    /** Menyaring hasil [rank] berdasarkan jumlah bahan kurang; null berarti tanpa batas. */
+    fun filterByMissing(matches: List<MatchResult>, maxMissing: Int?): List<MatchResult> =
+        if (maxMissing == null) matches else matches.filter { it.missingCount <= maxMissing }
 }

@@ -12,6 +12,7 @@ object Routes {
     const val RECIPES = "recipes"
     const val PANTRY = "pantry"
     const val SHOPPING = "shopping"
+    const val PLANNER = "planner"
 
     const val DETAIL_ARG = "recipeId"
     const val DETAIL = "detail/{$DETAIL_ARG}"
