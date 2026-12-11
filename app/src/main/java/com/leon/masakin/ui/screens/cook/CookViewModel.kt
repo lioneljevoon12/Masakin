@@ -7,7 +7,9 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.leon.masakin.AppContainer
 import com.leon.masakin.data.repository.RecipeRepository
+import com.leon.masakin.data.repository.SettingsRepository
 import com.leon.masakin.domain.logic.TimerLogic
+import com.leon.masakin.domain.model.CookSettings
 import com.leon.masakin.domain.model.CookTimer
 import com.leon.masakin.domain.model.Recipe
 import com.leon.masakin.domain.model.TimerStatus
@@ -45,6 +47,7 @@ data class CookUiState(
 class CookViewModel(
     recipeId: Long,
     repository: RecipeRepository,
+    private val settingsRepository: SettingsRepository,
     private val clock: () -> Long = SystemClock::elapsedRealtime,
 ) : ViewModel() {
     private val stepIndex = MutableStateFlow(0)
@@ -57,6 +60,10 @@ class CookViewModel(
 
     /** Satu emisi (label) tiap timer selesai; UI memicu getar + bunyi. */
     val alerts: SharedFlow<String> = _alerts
+
+    val settings: StateFlow<CookSettings> = settingsRepository.cookSettings
+
+    fun onSettingsChange(transform: (CookSettings) -> CookSettings) = settingsRepository.updateCookSettings(transform)
 
     val uiState: StateFlow<CookUiState> = combine(
         repository.observeRecipe(recipeId),
@@ -142,7 +149,7 @@ class CookViewModel(
         private const val TICK_MILLIS = 250L
 
         fun factory(container: AppContainer, recipeId: Long) = viewModelFactory {
-            initializer { CookViewModel(recipeId, container.recipeRepository) }
+            initializer { CookViewModel(recipeId, container.recipeRepository, container.settingsRepository) }
         }
     }
 }

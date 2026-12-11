@@ -9,7 +9,7 @@ Aplikasi resep masakan Indonesia untuk Android yang **offline-first**. Pembedany
 - **Resep:** 40 resep masakan Indonesia dalam 4 kategori (Nasi & Mie, Lauk, Sayur & Sup, Camilan), pencarian, dan favorit. Tiap resep punya daerah asal, tingkat kesulitan, tingkat pedas, waktu makan, teknik masak, dan penanda vegetarian, yang bisa dipakai sebagai filter.
 - **Detail resep:** skala porsi 1–20, toggle satuan asli / metrik (sdm, sdt, cup menjadi g atau ml), dan penanda bahan yang ada atau kurang di kulkas.
 - **Kulkas:** input bahan dengan autocomplete. Resep yang cocok muncul otomatis dengan persentase kecocokan, diurutkan dari yang paling lengkap. Bahan dasar (air, garam, gula, minyak) tidak dihitung.
-- **Mode masak:** satu langkah per layar dengan teks besar, layar tetap menyala, beberapa timer paralel (maksimal 5), getar dan bunyi saat timer selesai.
+- **Mode masak:** satu langkah per layar dengan teks besar, layar tetap menyala, beberapa timer paralel (maksimal 5), getar dan bunyi saat timer selesai. Pengaturan di layar masak: getar, bunyi, tombol volume untuk pindah langkah (bawah = berikutnya, atas = sebelumnya), dan lambaian tangan di atas sensor jarak untuk lanjut. Getar singkat tiap pindah langkah.
 - **Belanja:** tombol "Tambah yang kurang ke belanja" di detail resep. Bahan dari beberapa resep digabung otomatis (1000 g + 500 g tampil "1,5 kg"), dikelompokkan per kategori bahan, bisa dicentang, dihapus, dan dibagikan sebagai teks.
 - **Tampilan:** Material 3, mode gelap, edge-to-edge, ikon launcher adaptive bertema dapur.
 

@@ -137,4 +137,16 @@
     <string name="emoji_chili">🌶️</string>
     <string name="vegetarian_label">Vegetarian</string>
     <string name="recipe_meta_format">%1$s · %2$s</string>
+
+    <!-- Pengaturan mode masak -->
+    <string name="cook_settings_title">Pengaturan masak</string>
+    <string name="cook_settings_vibrate">Getar</string>
+    <string name="cook_settings_vibrate_hint">Saat timer selesai dan saat pindah langkah</string>
+    <string name="cook_settings_sound">Bunyi timer</string>
+    <string name="cook_settings_sound_hint">Bunyi saat timer selesai</string>
+    <string name="cook_settings_volume">Tombol volume untuk pindah langkah</string>
+    <string name="cook_settings_volume_hint">Volume bawah = berikutnya, volume atas = sebelumnya</string>
+    <string name="cook_settings_wave">Lambaikan tangan untuk lanjut</string>
+    <string name="cook_settings_wave_hint">Lambaikan tangan di atas sensor layar untuk ke langkah berikutnya</string>
+    <string name="cook_settings_wave_unavailable">Perangkat ini tidak punya sensor jarak</string>
 </resources>
